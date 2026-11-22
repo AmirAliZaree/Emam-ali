@@ -1,733 +1,1084 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- =========================================================
-         تغییر عنوان تب مرورگر: متن زیر را به اسم مدرسه خودت تغییر بده
-    ========================================================== -->
-    <title>دبیرستان نمونه | اکیپ رفقای همیشگی</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اکیپ ما | سال آخر مدرسه</title>
+  <!-- فونت‌های زیبای فارسی: وزیرمتن برای متن‌ها و لاله‌زار برای تیترهای خاص -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;600;800;900&display=swap" rel="stylesheet" />
 
-    <!-- فونت استاندارد فارسی وزیرمتن از Google Fonts با فالبک کامل -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================
+       تنظیمات پایه و پالت رنگی مدرن
+       ========================================= */
+    :root {
+      --bg-dark: #070b14;
+      --bg-gradient-1: rgba(56, 189, 248, 0.14);
+      --bg-gradient-2: rgba(168, 85, 247, 0.14);
+      --card-bg: rgba(15, 23, 42, 0.72);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --primary: #38bdf8;
+      --secondary: #a855f7;
+      --accent: #f43f5e;
+      --emerald: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
 
-    <style>
-        /* =========================================================
-           ۱. بازنشانی استاندارد و تنظیمات پایه (Pure Clean CSS)
-        ========================================================== */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        html, body {
-            width: 100%;
-            overflow-x: hidden;
-            font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
-            background-color: #0f172a;
-            background-image: 
-                radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
-                radial-gradient(circle at 85% 30%, rgba(232, 121, 249, 0.12) 0%, transparent 45%),
-                linear-gradient(180deg, #0f172a 0%, #0b1120 100%);
-            color: #f8fafc;
-            line-height: 1.65;
-            -webkit-font-smoothing: antialiased;
-        }
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 12% 18%, var(--bg-gradient-1) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, var(--bg-gradient-2) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
-        /* کانتینر اصلی وسط‌چین با عرض استاندارد */
-        .container {
-            width: 100%;
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 24px 16px;
-        }
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
 
-        /* کارت‌های پایه با ظاهر مدرن و مرز ظریف */
-        .card {
-            background: rgba(30, 41, 59, 0.72);
-            border: 1px solid rgba(148, 163, 184, 0.16);
-            border-radius: 20px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-        }
+    /* =========================================
+       صفحه قفل حرفه‌ای (Gatekeeper UI)
+       ========================================= */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.18), transparent 55%),
+        radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.18), transparent 55%),
+        rgba(5, 8, 17, 0.96);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
+    }
 
-        /* =========================================================
-           ۲. بخش هدر (Header)
-        ========================================================== */
-        .site-header {
-            text-align: center;
-            padding: 28px 16px 36px;
-        }
+    #lock-screen.unlocked {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
 
-        .badge {
-            display: inline-block;
-            background: rgba(56, 189, 248, 0.14);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            color: #7dd3fc;
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 6px 16px;
-            border-radius: 999px;
-            margin-bottom: 16px;
-        }
+    .lock-card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(23, 33, 56, 0.88), rgba(11, 17, 32, 0.94));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 30px;
+      padding: 40px 30px 32px;
+      width: 100%;
+      max-width: 410px;
+      text-align: center;
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
 
-        .school-title {
-            font-size: clamp(1.9rem, 5vw, 3rem);
-            font-weight: 900;
-            letter-spacing: -0.5px;
-            background: linear-gradient(135deg, #ffffff 15%, #38bdf8 60%, #e879f9 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 12px;
-        }
+    .lock-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent);
+      border-radius: 2px;
+    }
 
-        .school-subtitle {
-            font-size: clamp(0.95rem, 2.5vw, 1.15rem);
-            color: #cbd5e1;
-            max-width: 600px;
-            margin: 0 auto;
-        }
+    .lock-status-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
 
-        /* =========================================================
-           ۳. بخش روزشمار پایان مدرسه (Countdown)
-        ========================================================== */
-        .section {
-            margin-bottom: 44px;
-        }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 8px var(--primary);
+      animation: pulseDot 1.8s infinite;
+    }
 
-        .section-title {
-            text-align: center;
-            font-size: clamp(1.3rem, 3.5vw, 1.75rem);
-            font-weight: 800;
-            color: #f8fafc;
-            margin-bottom: 22px;
-        }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
 
-        /* گرید ۴ ستونه در دسکتاپ و ۲ ستونه در موبایل */
-        .countdown-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            max-width: 760px;
-            margin: 0 auto;
-        }
+    .lock-shield {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 18px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.22));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.18);
+      color: #e0f2fe;
+    }
 
-        .time-box {
-            background: rgba(30, 41, 59, 0.85);
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            border-radius: 18px;
-            padding: 20px 10px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 112px;
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
+    .lock-title {
+      font-family: 'Lalezar', 'Vazirmatn', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
 
-        .time-box:hover {
-            transform: translateY(-4px);
-            border-color: rgba(56, 189, 248, 0.5);
-        }
+    .lock-subtitle {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
 
-        .time-box.highlight-day {
-            border-color: rgba(56, 189, 248, 0.45);
-            background: linear-gradient(180deg, rgba(14, 165, 233, 0.16) 0%, rgba(30, 41, 59, 0.85) 100%);
-        }
+    .input-wrapper {
+      position: relative;
+      margin-bottom: 14px;
+    }
 
-        .time-box.highlight-sec {
-            border-color: rgba(232, 121, 249, 0.45);
-            background: linear-gradient(180deg, rgba(217, 70, 239, 0.14) 0%, rgba(30, 41, 59, 0.85) 100%);
-        }
+    .lock-input {
+      width: 100%;
+      padding: 15px 46px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      background: rgba(5, 9, 18, 0.75);
+      color: #fff;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 4px;
+      outline: none;
+      transition: all 0.25s ease;
+    }
 
-        .time-number {
-            font-size: clamp(1.85rem, 4.5vw, 2.75rem);
-            font-weight: 900;
-            line-height: 1.1;
-            font-variant-numeric: tabular-nums;
-            color: #ffffff;
-        }
+    .lock-input::placeholder {
+      letter-spacing: normal;
+      font-weight: 400;
+      font-size: 0.95rem;
+      color: #64748b;
+    }
 
-        .highlight-day .time-number {
-            color: #38bdf8;
-        }
+    .lock-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.16);
+      background: rgba(8, 13, 26, 0.95);
+    }
 
-        .highlight-sec .time-number {
-            color: #e879f9;
-        }
+    .toggle-pass-btn {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      transition: color 0.2s;
+    }
 
-        .time-label {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: #94a3b8;
-            margin-top: 8px;
-        }
+    .toggle-pass-btn:hover {
+      color: #fff;
+    }
 
-        /* =========================================================
-           ۴. بخش عکس دسته‌جمعی (Group Photo)
-        ========================================================== */
-        .group-card {
-            padding: 18px;
-        }
+    .lock-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0284c7, #7c3aed);
+      color: #ffffff;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 12px 26px rgba(124, 58, 237, 0.35);
+    }
 
-        .group-photo-wrapper {
-            width: 100%;
-            border-radius: 14px;
-            overflow: hidden;
-            background-color: #1e293b;
-        }
+    .lock-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 16px 32px rgba(56, 189, 248, 0.35);
+    }
 
-        .group-photo {
-            width: 100%;
-            max-height: 480px;
-            object-fit: cover;
-            border-radius: 14px;
-            display: block;
-        }
+    .lock-btn:active {
+      transform: translateY(0);
+    }
 
-        .group-caption {
-            text-align: center;
-            font-size: 1.05rem;
-            font-weight: 600;
-            color: #e2e8f0;
-            margin-top: 16px;
-            padding: 4px 8px;
-        }
+    .lock-error {
+      color: #fb7185;
+      font-size: 0.86rem;
+      font-weight: 600;
+      min-height: 22px;
+      margin-top: 10px;
+    }
 
-        /* =========================================================
-           ۵. بخش اعضای اکیپ (۵ نفر در کادر دایره‌ای کاملاً متقارن)
-        ========================================================== */
-        .squad-flex {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 24px;
-        }
+    .lock-hint {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.8rem;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
 
-        .member-card {
-            flex: 0 1 270px;
-            max-width: 100%;
-            padding: 26px 18px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
 
-        .member-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(56, 189, 248, 0.45);
-        }
+    .shake {
+      animation: shake 0.36s ease;
+    }
 
-        /* قاب رنگی گرادیانت دور تصویر دایره‌ای */
-        .avatar-ring {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            padding: 5px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 16px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-            flex-shrink: 0;
-        }
+    /* =========================================
+       محتوای اصلی سایت
+       ========================================= */
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 20px 100px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
+    }
 
-        /* رنگ‌های متنوع و هماهنگ برای قاب دور عکس هر ۵ نفر */
-        .ring-1 { background: linear-gradient(135deg, #38bdf8, #3b82f6, #6366f1); }
-        .ring-2 { background: linear-gradient(135deg, #e879f9, #a855f7, #38bdf8); }
-        .ring-3 { background: linear-gradient(135deg, #fbbf24, #f97316, #ec4899); }
-        .ring-4 { background: linear-gradient(135deg, #34d399, #14b8a6, #0ea5e9); }
-        .ring-5 { background: linear-gradient(135deg, #fb7185, #d946ef, #6366f1); }
+    body:not(.locked) .container {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-        .member-avatar {
-            width: 130px;
-            height: 130px;
-            border-radius: 50%;
-            object-fit: cover;
-            display: block;
-            background-color: #0f172a;
-            border: 3px solid #0f172a;
-        }
+    /* هدر اصلی */
+    header.hero {
+      text-align: center;
+      margin-bottom: 42px;
+      padding: 20px 10px 10px;
+    }
 
-        .member-name {
-            font-size: 1.2rem;
-            font-weight: 800;
-            color: #ffffff;
-            margin-bottom: 6px;
-        }
+    .school-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--primary);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.1);
+    }
 
-        .member-nickname {
-            font-size: 0.9rem;
-            color: #94a3b8;
-            font-weight: 400;
-        }
+    h1.school-name {
+      font-family: 'Lalezar', 'Vazirmatn', sans-serif;
+      font-size: clamp(2.5rem, 6.2vw, 4rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 15%, #7dd3fc 55%, #c084fc 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 24px rgba(56, 189, 248, 0.2));
+    }
 
-        /* =========================================================
-           ۶. فوتر و دکمه زنگ آخر
-        ========================================================== */
-        .site-footer {
-            text-align: center;
-            padding: 28px 16px 40px;
-            border-top: 1px solid rgba(148, 163, 184, 0.14);
-            margin-top: 20px;
-        }
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 580px;
+      margin: 0 auto;
+    }
 
-        .bell-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            font-family: inherit;
-            font-size: 1rem;
-            font-weight: 800;
-            color: #ffffff;
-            background: linear-gradient(135deg, #f59e0b 0%, #ea580c 50%, #db2777 100%);
-            border: none;
-            border-radius: 16px;
-            padding: 14px 28px;
-            cursor: pointer;
-            box-shadow: 0 10px 24px rgba(234, 88, 12, 0.35);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            margin-bottom: 20px;
-        }
+    /* استایل عمومی کارت‌های شیشه‌ای */
+    .glass-section {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      margin-bottom: 36px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
 
-        .bell-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 14px 28px rgba(234, 88, 12, 0.45);
-        }
+    .section-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
 
-        .bell-btn:active {
-            transform: scale(0.97);
-        }
+    .section-title {
+      font-family: 'Lalezar', 'Vazirmatn', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+      color: #ffffff;
+    }
 
-        .footer-text {
-            font-size: 0.95rem;
-            color: #94a3b8;
-            font-weight: 600;
-        }
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
 
-        /* کانواس سبک برای کاغذرنگی */
-        #confetti-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 9999;
-        }
+    /* =========================================
+       بخش ۱: روزشمار آزادی با نوار پیشرفت
+       ========================================= */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
 
-        /* =========================================================
-           ۷. تنظیمات واکنش‌گرا برای موبایل (Responsive)
-        ========================================================== */
-        @media (max-width: 640px) {
-            .container {
-                padding: 18px 14px;
-            }
+    .time-box {
+      position: relative;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.9), rgba(7, 11, 20, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 20px;
+      padding: 22px 10px 18px;
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
 
-            /* در موبایل شمارش معکوس به صورت ۲ ستونه کاملاً منظم نمایش داده می‌شود */
-            .countdown-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 12px;
-            }
+    .time-box:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
 
-            .time-box {
-                min-height: 98px;
-                padding: 16px 8px;
-            }
+    .time-value {
+      display: block;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+    }
 
-            .group-card {
-                padding: 12px;
-            }
+    .time-label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      font-weight: 700;
+    }
 
-            .squad-flex {
-                gap: 16px;
-            }
+    .countdown-status {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 10px 18px;
+      border-radius: 12px;
+      display: inline-block;
+    }
 
-            /* در موبایل کارت‌های رفقا ۲ تا کنار هم و کارت پنجم کاملاً وسط قرار می‌گیرد */
-            .member-card {
-                flex: 0 1 calc(50% - 8px);
-                padding: 20px 10px;
-            }
+    /* =========================================
+       بخش ۲: قاب عکس دسته‌جمعی
+       ========================================= */
+    .group-photo-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #050811;
+      aspect-ratio: 16 / 9;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    }
 
-            .avatar-ring {
-                width: 114px;
-                height: 114px;
-                padding: 4px;
-            }
+    .group-photo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-            .member-avatar {
-                width: 106px;
-                height: 106px;
-            }
+    .group-photo-wrapper:hover img {
+      transform: scale(1.03);
+    }
 
-            .member-name {
-                font-size: 1.05rem;
-            }
+    .photo-overlay-badge {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      background: rgba(7, 11, 20, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #f8fafc;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
 
-            .member-nickname {
-                font-size: 0.82rem;
-            }
-        }
+    .group-caption {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
 
-        /* برای گوشی‌های خیلی کوچک زیر ۳۶۰ پیکسل */
-        @media (max-width: 359px) {
-            .member-card {
-                flex: 0 1 100%;
-            }
-        }
-    </style>
+    /* =========================================
+       بخش ۳: ۵ نفر از اکیپ در کادر دایره‌ای
+       ========================================= */
+    .squad-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .member-card {
+      flex: 1 1 175px;
+      max-width: 195px;
+      background: linear-gradient(180deg, rgba(20, 30, 52, 0.8), rgba(10, 16, 30, 0.9));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 24px;
+      padding: 24px 14px 20px;
+      text-align: center;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(168, 85, 247, 0.55);
+      box-shadow: 0 18px 36px rgba(168, 85, 247, 0.18);
+    }
+
+    .avatar-ring {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.25);
+      transition: transform 0.3s ease;
+    }
+
+    .member-card:hover .avatar-ring {
+      transform: scale(1.04);
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background-color: #0b1120;
+      border: 3px solid #0b1120;
+    }
+
+    .member-name {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .member-role {
+      font-size: 0.82rem;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: inline-block;
+      font-weight: 600;
+    }
+
+    /* =========================================
+       بخش ۴: ویدیوی یادگاری اکیپ (حس سینما)
+       ========================================= */
+    .video-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #03050a;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(56, 189, 248, 0.12);
+    }
+
+    .video-frame video {
+      width: 100%;
+      max-height: 520px;
+      display: block;
+      background: #000;
+    }
+
+    /* =========================================
+       فوتر و دکمه جشن
+       ========================================= */
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .bell-btn {
+      background: linear-gradient(135deg, #0284c7, #7c3aed);
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 999px;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(124, 58, 237, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bell-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 16px 34px rgba(56, 189, 248, 0.38);
+    }
+
+    /* =========================================
+       کنترلر موزیک شناور با اکولایزر زنده
+       ========================================= */
+    .music-pill {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #f8fafc;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      transition: all 0.25s ease;
+    }
+
+    .music-pill:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .equalizer {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 15px;
+    }
+
+    .equalizer span {
+      width: 3px;
+      height: 5px;
+      background: var(--primary);
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+
+    .music-pill.playing .equalizer span:nth-child(1) {
+      animation: eqBar 0.7s infinite ease-in-out;
+    }
+    .music-pill.playing .equalizer span:nth-child(2) {
+      animation: eqBar 0.5s infinite ease-in-out 0.15s;
+    }
+    .music-pill.playing .equalizer span:nth-child(3) {
+      animation: eqBar 0.8s infinite ease-in-out 0.3s;
+    }
+    .music-pill.playing .equalizer span:nth-child(4) {
+      animation: eqBar 0.6s infinite ease-in-out 0.1s;
+    }
+
+    @keyframes eqBar {
+      0%, 100% { height: 4px; }
+      50% { height: 15px; }
+    }
+
+    /* واکنش‌گرا برای موبایل */
+    @media (max-width: 640px) {
+      .container {
+        padding: 24px 14px 90px;
+      }
+      .glass-section {
+        padding: 24px 16px;
+        border-radius: 20px;
+      }
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .member-card {
+        flex: 1 1 44%;
+        max-width: 48%;
+        padding: 18px 10px;
+      }
+      .avatar-ring {
+        width: 100px;
+        height: 100px;
+      }
+      .music-pill {
+        bottom: 14px;
+        left: 14px;
+        padding: 8px 14px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
 </head>
-<body>
+<body class="locked">
 
-    <div class="container">
-        <!-- =========================================================
-             بخش هدر (Header)
-        ========================================================== -->
-        <header class="site-header">
-            <div class="badge">سال تحصیلی ۱۴۰۵-۱۴۰۶ | اکیپ همیشگی</div>
+  <!-- فایل صوتی پس‌زمینه (فایل music.mp3 را کنار index.html بگذار) -->
+  <audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
 
-            <!-- تغییر نام مدرسه: متن داخل تگ h1 زیر را به اسم مدرسه خودت تغییر بده -->
-            <h1 class="school-title">دبیرستان نمونه</h1>
+  <!-- =========================================
+       صفحه قفل حرفه‌ای (Gatekeeper)
+       ========================================= -->
+  <div id="lock-screen">
+    <div class="lock-card" id="lock-card">
+      <div class="lock-status-bar">
+        <span class="status-dot"></span>
+        <span>منطقه اختصاصی اکیپ</span>
+      </div>
 
-            <p class="school-subtitle">
-                روزشماری تا آزادی و خاطراتی که هیچ‌وقت فراموش نمیشن!
-            </p>
-        </header>
+      <div class="lock-shield">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
 
-        <main>
-            <!-- =========================================================
-                 بخش روزشمار پایان مدرسه (Countdown)
-            ========================================================== -->
-            <section class="section" aria-label="روزشمار پایان مدرسه">
-                <h2 class="section-title">تا زنگ آخر مدرسه چقدر مونده؟ ⏳</h2>
+      <h2 class="lock-title">ورود به پاتوق رفقا</h2>
+      <p class="lock-subtitle">برای باز شدن قفل خاطرات و پخش موزیک، رمز عبور را وارد کن</p>
 
-                <!-- ترتیب استاندارد راست‌به‌چپ: روز، ساعت، دقیقه، ثانیه -->
-                <div class="countdown-grid">
-                    <div class="time-box highlight-day">
-                        <span id="days" class="time-number">00</span>
-                        <span class="time-label">روز</span>
-                    </div>
+      <div class="input-wrapper">
+        <input
+          type="password"
+          id="password-input"
+          class="lock-input"
+          placeholder="رمز ورود..."
+          autocomplete="off"
+        />
+        <button type="button" id="toggle-pass-btn" class="toggle-pass-btn" title="نمایش / مخفی کردن رمز">
+          <svg id="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </button>
+      </div>
 
-                    <div class="time-box">
-                        <span id="hours" class="time-number">00</span>
-                        <span class="time-label">ساعت</span>
-                    </div>
+      <button type="button" id="unlock-btn" class="lock-btn">
+        <span>باز کردن قفل و ورود</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </button>
 
-                    <div class="time-box">
-                        <span id="minutes" class="time-number">00</span>
-                        <span class="time-label">دقیقه</span>
-                    </div>
+      <div class="lock-error" id="lock-error"></div>
 
-                    <div class="time-box highlight-sec">
-                        <span id="seconds" class="time-number">00</span>
-                        <span class="time-label">ثانیه</span>
-                    </div>
-                </div>
-            </section>
-
-            <!-- =========================================================
-                 بخش عکس دسته‌جمعی (Group Photo)
-            ========================================================== -->
-            <section class="section" aria-label="عکس دسته‌جمعی">
-                <div class="card group-card">
-                    <div class="group-photo-wrapper">
-                        <!-- فایل عکس دسته‌جمعی را با نام group.jpg کنار فایل index.html قرار بده -->
-                        <img
-                            src="group.jpg"
-                            alt="عکس دسته‌جمعی اکیپ مدرسه"
-                            class="group-photo"
-                            onerror="handleImageError(this, 'عکس دسته‌جمعی (group.jpg)', 960, 440)"
-                        >
-                    </div>
-                    <p class="group-caption">یه قاب پر از خنده، شیطنت و رفاقت ناب ❤️</p>
-                </div>
-            </section>
-
-            <!-- =========================================================
-                 بخش اعضای اکیپ (۵ نفر در کادر دایره‌ای)
-            ========================================================== -->
-            <section class="section" aria-label="اعضای اکیپ">
-                <h2 class="section-title">اعضای اکیپ ما 🔥</h2>
-
-                <div class="squad-flex">
-                    <!-- نفر اول: فایل عکس را با نام photo1.jpg کنار index.html قرار بده -->
-                    <article class="card member-card">
-                        <div class="avatar-ring ring-1">
-                            <img
-                                src="photo1.jpg"
-                                alt="نفر اول"
-                                class="member-avatar"
-                                onerror="handleImageError(this, 'photo1.jpg', 260, 260)"
-                            >
-                        </div>
-                        <!-- نام رفیق اول را در خط زیر ویرایش کن -->
-                        <h3 class="member-name">نفر اول</h3>
-                        <!-- لقب یا تیکه‌کلام رفیق اول را در خط زیر ویرایش کن -->
-                        <p class="member-nickname">مغز متفکر و طراح نقشه‌ها 🧠</p>
-                    </article>
-
-                    <!-- نفر دوم: فایل عکس را با نام photo2.jpg کنار index.html قرار بده -->
-                    <article class="card member-card">
-                        <div class="avatar-ring ring-2">
-                            <img
-                                src="photo2.jpg"
-                                alt="نفر دوم"
-                                class="member-avatar"
-                                onerror="handleImageError(this, 'photo2.jpg', 260, 260)"
-                            >
-                        </div>
-                        <!-- نام رفیق دوم را در خط زیر ویرایش کن -->
-                        <h3 class="member-name">نفر دوم</h3>
-                        <!-- لقب یا تیکه‌کلام رفیق دوم را در خط زیر ویرایش کن -->
-                        <p class="member-nickname">سلطان خنده و شوخی‌های کلاس 😂</p>
-                    </article>
-
-                    <!-- نفر سوم: فایل عکس را با نام photo3.jpg کنار index.html قرار بده -->
-                    <article class="card member-card">
-                        <div class="avatar-ring ring-3">
-                            <img
-                                src="photo3.jpg"
-                                alt="نفر سوم"
-                                class="member-avatar"
-                                onerror="handleImageError(this, 'photo3.jpg', 260, 260)"
-                            >
-                        </div>
-                        <!-- نام رفیق سوم را در خط زیر ویرایش کن -->
-                        <h3 class="member-name">نفر سوم</h3>
-                        <!-- لقب یا تیکه‌کلام رفیق سوم را در خط زیر ویرایش کن -->
-                        <p class="member-nickname">پایه ثابت پیچوندن زنگ آخر 🏃‍♂️</p>
-                    </article>
-
-                    <!-- نفر چهارم: فایل عکس را با نام photo4.jpg کنار index.html قرار بده -->
-                    <article class="card member-card">
-                        <div class="avatar-ring ring-4">
-                            <img
-                                src="photo4.jpg"
-                                alt="نفر چهارم"
-                                class="member-avatar"
-                                onerror="handleImageError(this, 'photo4.jpg', 260, 260)"
-                            >
-                        </div>
-                        <!-- نام رفیق چهارم را در خط زیر ویرایش کن -->
-                        <h3 class="member-name">نفر چهارم</h3>
-                        <!-- لقب یا تیکه‌کلام رفیق چهارم را در خط زیر ویرایش کن -->
-                        <p class="member-nickname">لیدر بوفه و متخصص زنگ تفریح 🥪</p>
-                    </article>
-
-                    <!-- نفر پنجم: فایل عکس را با نام photo5.jpg کنار index.html قرار بده -->
-                    <article class="card member-card">
-                        <div class="avatar-ring ring-5">
-                            <img
-                                src="photo5.jpg"
-                                alt="نفر پنجم"
-                                class="member-avatar"
-                                onerror="handleImageError(this, 'photo5.jpg', 260, 260)"
-                            >
-                        </div>
-                        <!-- نام رفیق پنجم را در خط زیر ویرایش کن -->
-                        <h3 class="member-name">نفر پنجم</h3>
-                        <!-- لقب یا تیکه‌کلام رفیق پنجم را در خط زیر ویرایش کن -->
-                        <p class="member-nickname">حلال مشکلات و رفیق روزهای سخت 🤝</p>
-                    </article>
-                </div>
-            </section>
-        </main>
-
-        <!-- =========================================================
-             فوتر و دکمه زنگ آخر
-        ========================================================== -->
-        <footer class="site-footer">
-            <button type="button" class="bell-btn" onclick="celebrateLastBell()">
-                <span>صدای زنگ آخر! 🔔</span>
-            </button>
-            <p class="footer-text">ساخته‌شده با ❤️ برای رفقای ناب مدرسه</p>
-        </footer>
+      <div class="lock-hint">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span>با زدن دکمه ورود، آهنگ خودکار پخش می‌شود</span>
+      </div>
     </div>
+  </div>
 
-    <!-- کانواس سبک برای کاغذرنگی -->
-    <canvas id="confetti-canvas"></canvas>
+  <!-- دکمه کنترل موزیک شناور -->
+  <button type="button" id="music-toggle-btn" class="music-pill" title="قطع و وصل آهنگ">
+    <div class="equalizer">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <span id="music-label">پخش موزیک</span>
+  </button>
 
-    <script>
-        /* =========================================================
-           ۱. تنظیم آسان تاریخ پایان مدرسه (شمارش معکوس)
-           تاریخ زیر را به فرمت میلادی YYYY-MM-DDTHH:MM:SS تنظیم کن.
-           مثال فعلی: ۲۱ می ۲۰۲۷ (۳۱ اردیبهشت ۱۴۰۶) ساعت ۱۲:۰۰ ظهر
-        ========================================================== */
-        const SCHOOL_END_DATE = "2027-05-21T12:00:00";
+  <!-- =========================================
+       محتوای اصلی سایت
+       ========================================= -->
+  <div class="container">
 
-        /* =========================================================
-           ۲. هندل کردن تمیز نبودن فایل تصویر با SVG هم‌اندازه
-        ========================================================== */
-        function handleImageError(imgElement, labelText, width, height) {
-            imgElement.onerror = null;
-            const fontSize = width > 400 ? 28 : 22;
-            const svg = `
-                <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
-                    <defs>
-                        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#1e293b"/>
-                            <stop offset="100%" stop-color="#0f172a"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="100%" height="100%" fill="url(#bg)"/>
-                    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle"
-                          fill="#94a3b8" font-family="Tahoma, sans-serif" font-weight="bold" font-size="${fontSize}">
-                        ${labelText}
-                    </text>
-                </svg>
-            `.trim();
-            imgElement.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-        }
+    <!-- هدر و نام مدرسه -->
+    <header class="hero">
+      <div class="school-badge">
+        <span>🎓 یادگاری سال تحصیلی ۱۴۰۴ - ۱۴۰۵</span>
+      </div>
+      <!-- اسم مدرسه خودتان را در خط پایین بنویسید -->
+      <h1 class="school-name">دبیرستان ماندگار البرز</h1>
+      <p class="hero-subtitle">روزهای آخر، بهترین رفیقا و خاطراتی که هیچ‌وقت از یادمون نمیره</p>
+    </header>
 
-        /* =========================================================
-           ۳. منطق شمارش معکوس زنده تا پایان مدرسه
-        ========================================================== */
-        const targetTime = new Date(SCHOOL_END_DATE).getTime();
+    <!-- بخش ۱: شمارش معکوس تا پایان مدرسه -->
+    <section class="glass-section" style="text-align: center;">
+      <div class="section-header">
+        <h2 class="section-title">⏳ روزشمار زنگ آخر و آزادی</h2>
+        <p class="section-desc">زمان باقی‌مانده تا آخرین زنگ مدرسه</p>
+      </div>
 
-        function updateCountdown() {
-            const now = Date.now();
-            const distance = targetTime - now;
+      <div class="countdown-grid">
+        <div class="time-box">
+          <span class="time-value" id="cd-days">00</span>
+          <span class="time-label">روز</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="cd-hours">00</span>
+          <span class="time-label">ساعت</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="cd-minutes">00</span>
+          <span class="time-label">دقیقه</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="cd-seconds">00</span>
+          <span class="time-label">ثانیه</span>
+        </div>
+      </div>
 
-            const daysEl = document.getElementById("days");
-            const hoursEl = document.getElementById("hours");
-            const minutesEl = document.getElementById("minutes");
-            const secondsEl = document.getElementById("seconds");
+      <div class="countdown-status" id="countdown-status">
+        در حال محاسبه ثانیه‌های باقی‌مانده تا تعطیلی...
+      </div>
+    </section>
 
-            if (isNaN(targetTime) || distance <= 0) {
-                daysEl.textContent = "00";
-                hoursEl.textContent = "00";
-                minutesEl.textContent = "00";
-                secondsEl.textContent = "00";
-                return;
-            }
+    <!-- بخش ۲: عکس دسته‌جمعی -->
+    <section class="glass-section">
+      <div class="section-header">
+        <h2 class="section-title">📸 قاب یادگاری دسته‌جمعی</h2>
+        <p class="section-desc">همه بچه‌ها کنار هم در یک قاب</p>
+      </div>
 
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
-            const minutes = Math.floor((distance / (1000 * 60)) % 60);
-            const seconds = Math.floor((distance / 1000) % 60);
+      <div class="group-photo-wrapper">
+        <!-- فایل عکس دسته‌جمعی را با نام group.jpg کنار index.html بگذارید -->
+        <img
+          src="group.jpg"
+          alt="عکس دسته‌جمعی دانش‌آموزان"
+          onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%22675%22 viewBox=%220 0 1200 675%22><rect width=%221200%22 height=%22675%22 fill=%22%230b1324%22/><text x=%2250%25%22 y=%2246%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2234%22 font-weight=%22bold%22 text-anchor=%22middle%22>محل قرارگیری عکس دسته‌جمعی</text><text x=%2250%25%22 y=%2255%25%22 fill=%22%2394a3b8%22 font-family=%22Tahoma%22 font-size=%2222%22 text-anchor=%22middle%22>فایل عکس خود را با نام group.jpg کنار index.html قرار دهید</text></svg>';"
+        />
+        <div class="photo-overlay-badge">✨ بهترین جمع دنیا</div>
+      </div>
+      <p class="group-caption">رفاقتی که از نیمکت‌های مدرسه شروع شد و تا همیشه ادامه داره</p>
+    </section>
 
-            daysEl.textContent = String(days).padStart(2, "0");
-            hoursEl.textContent = String(hours).padStart(2, "0");
-            minutesEl.textContent = String(minutes).padStart(2, "0");
-            secondsEl.textContent = String(seconds).padStart(2, "0");
-        }
+    <!-- بخش ۳: ۵ نفر به صورت تک‌تک در کادر دایره‌ای -->
+    <section class="glass-section">
+      <div class="section-header">
+        <h2 class="section-title">🔥 ۵ نفر اصلی اکیپ</h2>
+        <p class="section-desc">اعضای ثابت جمع ما</p>
+      </div>
 
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
+      <div class="squad-grid">
+        <!-- نفر اول: photo1.jpg -->
+        <div class="member-card">
+          <div class="avatar-ring">
+            <img
+              src="photo1.jpg"
+              alt="نفر اول"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22>photo1.jpg</text></svg>';"
+            />
+          </div>
+          <div class="member-name">امیرعلی</div>
+          <span class="member-role">پایه ثابت همه‌جا</span>
+        </div>
 
-        /* =========================================================
-           ۴. صدای واقعی زنگ مدرسه با Web Audio API + کاغذرنگی
-        ========================================================== */
-        function playSchoolBell() {
-            try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                const ctx = new AudioCtx();
+        <!-- نفر دوم: photo2.jpg -->
+        <div class="member-card">
+          <div class="avatar-ring">
+            <img
+              src="photo2.jpg"
+              alt="نفر دوم"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22>photo2.jpg</text></svg>';"
+            />
+          </div>
+          <div class="member-name">پارسا</div>
+          <span class="member-role">سلطان خنده‌های کلاس</span>
+        </div>
 
-                // شبیه‌سازی ضربه‌های سریع چکش به کاسه فلزی زنگ مدرسه
-                const duration = 1.6;
-                const strikeInterval = 0.055; // حدود ۱۸ ضربه در ثانیه مثل زنگ واقعی مدرسه
-                const totalStrikes = Math.floor(duration / strikeInterval);
+        <!-- نفر سوم: photo3.jpg -->
+        <div class="member-card">
+          <div class="avatar-ring">
+            <img
+              src="photo3.jpg"
+              alt="نفر سوم"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22>photo3.jpg</text></svg>';"
+            />
+          </div>
+          <div class="member-name">کیان</div>
+          <span class="member-role">مغز متفکر اکیپ</span>
+        </div>
 
-                for (let i = 0; i < totalStrikes; i++) {
-                    const startTime = ctx.currentTime + i * strikeInterval;
+        <!-- نفر چهارم: photo4.jpg -->
+        <div class="member-card">
+          <div class="avatar-ring">
+            <img
+              src="photo4.jpg"
+              alt="نفر چهارم"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22>photo4.jpg</text></svg>';"
+            />
+          </div>
+          <div class="member-name">مبین</div>
+          <span class="member-role">رفیق روزای سخت</span>
+        </div>
 
-                    // فرکانس‌های هارمونیک فلزی زنگ
-                    [1180, 2360, 3540].forEach((freq, idx) => {
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
+        <!-- نفر پنجم: photo5.jpg -->
+        <div class="member-card">
+          <div class="avatar-ring">
+            <img
+              src="photo5.jpg"
+              alt="نفر پنجم"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22>photo5.jpg</text></svg>';"
+            />
+          </div>
+          <div class="member-name">آرمان</div>
+          <span class="member-role">بمب انرژی جمع</span>
+        </div>
+      </div>
+    </section>
 
-                        osc.type = idx === 0 ? "triangle" : "sine";
-                        osc.frequency.setValueAtTime(freq, startTime);
+    <!-- بخش ۴: ویدیوی یادگاری -->
+    <section class="glass-section">
+      <div class="section-header">
+        <h2 class="section-title">🎬 ویدیوی یادگاری اکیپ</h2>
+        <p class="section-desc">لحظه‌های ناب و فراموش‌نشدنی ما</p>
+      </div>
 
-                        const peakGain = idx === 0 ? 0.14 : 0.05 / idx;
-                        gain.gain.setValueAtTime(0.001, startTime);
-                        gain.gain.linearRampToValueAtTime(peakGain, startTime + 0.005);
-                        gain.gain.exponentialRampToValueAtTime(0.0008, startTime + 0.09);
+      <div class="video-frame">
+        <!-- فایل ویدیوی خود را با نام video.mp4 کنار index.html بگذارید -->
+        <video id="squad-video" controls playsinline preload="metadata" poster="group.jpg">
+          <source src="video.mp4" type="video/mp4" />
+          مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+        </video>
+      </div>
+    </section>
 
-                        osc.connect(gain);
-                        gain.connect(ctx.destination);
+    <!-- فوتر -->
+    <footer>
+      <button type="button" class="bell-btn" id="celebrate-btn">
+        <span>🎉 بزن بریم واسه جشن پایان مدرسه!</span>
+      </button>
+      <p>ساخته‌شده با عشق و رفاقت • ماندگار در خاطرات</p>
+    </footer>
 
-                        osc.start(startTime);
-                        osc.stop(startTime + 0.095);
-                    });
-                }
-            } catch (err) {
-                // در صورت محدودیت مرورگر، فقط افکت کاغذرنگی اجرا می‌شود
-            }
-        }
+  </div>
 
-        let confettiAnimationId = null;
+  <!-- کتابخانه کاغذرنگی برای دکمه جشن -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
-        function launchConfetti() {
-            const canvas = document.getElementById("confetti-canvas");
-            const ctx = canvas.getContext("2d");
+  <script>
+    /* =================================================================
+       تنظیمات اصلی سایت (فقط این دو خط را مطابق سلیقه خودت تغییر بده)
+       ================================================================= */
+    const SITE_PASSWORD = "1405"; // رمز ورود به سایت
+    const SCHOOL_END_DATE = "2026-06-15T12:00:00"; // تاریخ پایان مدرسه به میلادی
 
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+    /* =================================================================
+       ۱. مدیریت صفحه قفل و پخش نرم (Fade-In) آهنگ پس‌زمینه
+       ================================================================= */
+    const lockScreen = document.getElementById("lock-screen");
+    const lockCard = document.getElementById("lock-card");
+    const passwordInput = document.getElementById("password-input");
+    const togglePassBtn = document.getElementById("toggle-pass-btn");
+    const unlockBtn = document.getElementById("unlock-btn");
+    const lockError = document.getElementById("lock-error");
+    const bgMusic = document.getElementById("bg-music");
+    const musicToggleBtn = document.getElementById("music-toggle-btn");
+    const musicLabel = document.getElementById("music-label");
+    const squadVideo = document.getElementById("squad-video");
 
-            if (confettiAnimationId) {
-                cancelAnimationFrame(confettiAnimationId);
-            }
+    let isMusicPlaying = false;
 
-            const colors = ["#38bdf8", "#e879f9", "#fbbf24", "#34d399", "#fb7185", "#818cf8"];
-            const particles = [];
+    function updateMusicUI(playing) {
+      isMusicPlaying = playing;
+      if (playing) {
+        musicToggleBtn.classList.add("playing");
+        musicLabel.textContent = "موزیک در حال پخش";
+      } else {
+        musicToggleBtn.classList.remove("playing");
+        musicLabel.textContent = "پخش موزیک";
+      }
+    }
 
-            for (let i = 0; i < 110; i++) {
-                particles.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * -canvas.height * 0.6,
-                    w: Math.random() * 9 + 5,
-                    h: Math.random() * 5 + 4,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    vy: Math.random() * 3.5 + 2.5,
-                    vx: (Math.random() - 0.5) * 2.5,
-                    angle: Math.random() * 360,
-                    vAngle: (Math.random() - 0.5) * 8
-                });
-            }
+    function fadeInAudio(audioElement) {
+      audioElement.volume = 0;
+      const playPromise = audioElement.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            updateMusicUI(true);
+            let vol = 0;
+            const fadeInterval = setInterval(() => {
+              if (vol < 0.85) {
+                vol = Math.min(0.85, vol + 0.05);
+                audioElement.volume = vol;
+              } else {
+                clearInterval(fadeInterval);
+              }
+            }, 80);
+          })
+          .catch(() => {
+            updateMusicUI(false);
+          });
+      }
+    }
 
-            let frames = 0;
-            function renderConfetti() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
+    function unlockSite() {
+      const entered = passwordInput.value.trim();
+      if (entered === SITE_PASSWORD) {
+        lockError.textContent = "";
+        lockScreen.classList.add("unlocked");
+        document.body.classList.remove("locked");
+        fadeInAudio(bgMusic);
+      } else {
+        lockError.textContent = "رمز اشتباهه داداش! دوباره امتحان کن";
+        lockCard.classList.remove("shake");
+        void lockCard.offsetWidth;
+        lockCard.classList.add("shake");
+        passwordInput.value = "";
+        passwordInput.focus();
+      }
+    }
 
-                for (let i = 0; i < particles.length; i++) {
-                    const p = particles[i];
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    p.angle += p.vAngle;
+    togglePassBtn.addEventListener("click", () => {
+      const isHidden = passwordInput.type === "password";
+      passwordInput.type = isHidden ? "text" : "password";
+    });
 
-                    ctx.save();
-                    ctx.translate(p.x, p.y);
-                    ctx.rotate((p.angle * Math.PI) / 180);
-                    ctx.fillStyle = p.color;
-                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-                    ctx.restore();
-                }
+    unlockBtn.addEventListener("click", unlockSite);
+    passwordInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlockSite();
+    });
 
-                frames++;
-                if (frames < 170) {
-                    confettiAnimationId = requestAnimationFrame(renderConfetti);
-                } else {
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-                    confettiAnimationId = null;
-                }
-            }
+    // دکمه شناور قطع و وصل موزیک
+    musicToggleBtn.addEventListener("click", () => {
+      if (bgMusic.paused) {
+        bgMusic.volume = 0.85;
+        bgMusic.play().then(() => updateMusicUI(true));
+      } else {
+        bgMusic.pause();
+        updateMusicUI(false);
+      }
+    });
 
-            renderConfetti();
-        }
+    // توقف هوشمند موزیک هنگام پخش ویدیو
+    squadVideo.addEventListener("play", () => {
+      if (!bgMusic.paused) {
+        bgMusic.pause();
+        updateMusicUI(false);
+      }
+    });
 
-        function celebrateLastBell() {
-            playSchoolBell();
-            launchConfetti();
-        }
-    </script>
+    /* =================================================================
+       ۲. شمارش معکوس زنده تا پایان مدرسه
+       ================================================================= */
+    const targetTime = new Date(SCHOOL_END_DATE).getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetTime - now;
+
+      if (diff <= 0) {
+        document.getElementById("cd-days").textContent = "00";
+        document.getElementById("cd-hours").textContent = "00";
+        document.getElementById("cd-minutes").textContent = "00";
+        document.getElementById("cd-seconds").textContent = "00";
+        document.getElementById("countdown-status").textContent = "🎉 تبریک! زنگ آخر خورد و مدرسه تموم شد!";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / 1000 / 60) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("cd-seconds").textContent = String(seconds).padStart(2, "0");
+      document.getElementById("countdown-status").textContent = `فقط ${days} روز تا شروع تابستون و آزادی باقی مونده!`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* =================================================================
+       ۳. جشن کاغذرنگی
+       ================================================================= */
+    document.getElementById("celebrate-btn").addEventListener("click", () => {
+      if (typeof confetti === "function") {
+        confetti({
+          particleCount: 110,
+          spread: 75,
+          origin: { y: 0.7 }
+        });
+      }
+    });
+  </script>
 </body>
 </html>
