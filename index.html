@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080c18">
+
+<title>IMAM ALI SCHOOL | Memories</title>
+
+<style>
+
+/* FONT */
+
+@font-face {
+  font-family: 'IranNastaliq';
+  src: url('fonts/IranNastaliq.woff2') format('woff2');
+  font-weight: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg:#080c18;
+  --gold:#d9b66c;
+  --white:#f7f5ef;
+  --muted:#9ba7bb;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:'IranNastaliq',serif;
+  font-weight:normal;
+  background:var(--bg);
+  color:var(--white);
+  overflow-x:hidden;
+  line-height:2.5;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+/* HEADER */
+
+nav {
+  height:80px;
+  padding:0 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#080c18ee;
+  border-bottom:1px solid #ffffff12;
+  position:sticky;
+  top:0;
+  z-index:100;
+  backdrop-filter:blur(15px);
+}
+
+.logo {
+  direction:ltr;
+  font-family:Arial,sans-serif;
+  font-weight:900;
+  font-size:19px;
+  letter-spacing:2px;
+  color:var(--gold);
+}
+
+.social-top {
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.social-icon {
+  width:43px;
+  height:43px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border:1px solid #d9b66c55;
+  border-radius:12px;
+  color:var(--gold);
+  transition:.3s;
+}
+
+.social-icon svg {
+  width:22px;
+  height:22px;
+}
+
+.social-icon:hover {
+  background:var(--gold);
+  color:#080c18;
+  transform:translateY(-5px);
+}
+
+/* HERO */
+
+.hero {
+  min-height:680px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:90px 20px;
+  position:relative;
+  overflow:hidden;
+  background:
+  radial-gradient(ellipse at 50% 35%,#28344b 0%,transparent 55%),
+  linear-gradient(160deg,#111b2d,#080c18 75%);
+}
+
+.hero:before {
+  content:"";
+  position:absolute;
+  width:400px;
+  height:400px;
+  border:1px solid #d9b66c20;
+  border-radius:50%;
+  top:15%;
+  left:-180px;
+  box-shadow:0 0 100px #d9b66c15;
+}
+
+.hero-content {
+  position:relative;
+  max-width:850px;
+  animation:appear 1.2s ease;
+}
+
+.eyebrow {
+  color:var(--gold);
+  font-family:Arial,sans-serif;
+  font-size:12px;
+  letter-spacing:5px;
+  direction:ltr;
+  margin-bottom:25px;
+}
+
+.hero h1 {
+  direction:ltr;
+  font-family:Arial,sans-serif;
+  font-size:clamp(35px,7vw,75px);
+  font-weight:900;
+  letter-spacing:3px;
+  line-height:1.3;
+}
+
+.hero h1 span {
+  color:var(--gold);
+}
+
+.hero p {
+  color:#c0cada;
+  margin-top:25px;
+  line-height:2.7;
+  font-size:25px;
+}
+
+.gold-line {
+  height:2px;
+  width:85px;
+  background:var(--gold);
+  margin:28px auto;
+}
+
+/* SECTION */
+
+section {
+  width:min(1120px,90%);
+  margin:110px auto;
+}
+
+.section-heading {
+  text-align:center;
+  margin-bottom:45px;
+}
+
+.section-heading small {
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:11px;
+  direction:ltr;
+  display:block;
+  font-family:Arial,sans-serif;
+}
+
+.section-heading h2 {
+  font-size:32px;
+  margin-top:15px;
+  font-weight:normal;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:21px;
+  margin-top:12px;
+}
+
+/* GROUP PHOTO */
+
+.gallery {
+  position:relative;
+  padding:10px;
+  background:linear-gradient(135deg,#d9b66c,#453a25,#d9b66c);
+  border-radius:12px;
+}
+
+.gallery img {
+  width:100%;
+  height:500px;
+  display:block;
+  object-fit:cover;
+  border-radius:7px;
+}
+
+.photo-caption {
+  text-align:center;
+  margin-top:18px;
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:2px;
+  direction:ltr;
+  font-family:Arial,sans-serif;
+}
+
+/* STUDENTS */
+
+.students {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
+  gap:25px;
+}
+
+.student-card {
+  text-align:center;
+  background:linear-gradient(145deg,#18243a,#0e1525);
+  padding:30px 15px;
+  border:1px solid #ffffff12;
+  border-radius:12px;
+  transition:.4s;
+}
+
+.student-card:hover {
+  transform:translateY(-10px);
+  border-color:var(--gold);
+  box-shadow:0 15px 40px #0006;
+}
+
+.student-card img {
+  width:130px;
+  height:130px;
+  object-fit:cover;
+  border-radius:50%;
+  border:3px solid var(--gold);
+  padding:5px;
+  background:#111a2c;
+}
+
+.student-card h3 {
+  margin-top:20px;
+  font-size:24px;
+  font-weight:normal;
+}
+
+.student-card span {
+  display:block;
+  color:var(--gold);
+  font-size:10px;
+  margin-top:9px;
+  letter-spacing:2px;
+  direction:ltr;
+  font-family:Arial,sans-serif;
+}
+
+/* STUDENT INSTAGRAM */
+
+.student-instagram {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:38px;
+  height:38px;
+  margin:15px auto 0;
+  border:1px solid #d9b66c66;
+  border-radius:50%;
+  color:var(--gold);
+  transition:.3s;
+}
+
+.student-instagram svg {
+  width:19px;
+  height:19px;
+}
+
+.student-instagram:hover {
+  background:var(--gold);
+  color:#080c18;
+  transform:scale(1.15);
+}
+
+/* COUNTDOWN */
+
+.countdown-section {
+  width:100%;
+  padding:85px 5%;
+  background:
+  radial-gradient(circle at center,#26334b,#10192b 55%,#080c18);
+}
+
+.countdown-section .section-heading {
+  margin-bottom:35px;
+}
+
+.timer {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+  direction:rtl;
+}
+
+.timer-card {
+  width:135px;
+  padding:25px 10px;
+  background:#ffffff09;
+  border:1px solid #d9b66c55;
+  border-radius:10px;
+  text-align:center;
+  backdrop-filter:blur(10px);
+}
+
+.timer-card strong {
+  display:block;
+  color:var(--gold);
+  font-family:Arial,sans-serif;
+  font-size:38px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+  direction:ltr;
+}
+
+.timer-card span {
+  font-size:20px;
+}
+
+.end-date {
+  text-align:center;
+  color:var(--gold);
+  margin-top:30px;
+  font-size:22px;
+}
+
+/* QUOTE */
+
+.quote {
+  text-align:center;
+  padding:60px 20px;
+  border-top:1px solid #ffffff12;
+  border-bottom:1px solid #ffffff12;
+}
+
+.quote h2 {
+  font-size:29px;
+  font-weight:normal;
+  line-height:2.4;
+}
+
+.quote p {
+  color:var(--gold);
+  margin-top:15px;
+  font-size:12px;
+  letter-spacing:2px;
+  direction:ltr;
+  font-family:Arial,sans-serif;
+}
+
+/* FOOTER */
+
+footer {
+  padding:45px 20px;
+  text-align:center;
+  background:#050812;
+}
+
+footer h2 {
+  direction:ltr;
+  color:var(--gold);
+  letter-spacing:3px;
+  font-family:Arial,sans-serif;
+  font-size:19px;
+}
+
+footer p {
+  margin-top:15px;
+  color:#929eb2;
+  font-size:20px;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@keyframes appear {
+  from {
+    opacity:0;
+    transform:translateY(30px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+
+  nav {
+    padding:0 5%;
+    height:68px;
+  }
+
+  .social-icon {
+    width:38px;
+    height:38px;
+  }
+
+  .logo {
+    font-size:12px;
+  }
+
+  .hero {
+    min-height:570px;
+  }
+
+  .hero p {
+    font-size:21px;
+  }
+
+  section {
+    margin:75px auto;
+  }
+
+  .section-heading h2 {
+    font-size:27px;
+  }
+
+  .gallery img {
+    height:280px;
+  }
+
+  .timer-card {
+    width:calc(50% - 10px);
+  }
+
+  .students {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+
+  .student-card {
+    padding:22px 8px;
+  }
+
+  .student-card img {
+    width:105px;
+    height:105px;
+  }
+
+  .student-card h3 {
+    font-size:21px;
+  }
+
+  .quote h2 {
+    font-size:23px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<nav>
+
+  <div class="logo">IMAM ALI SCHOOL</div>
+
+  <div class="social-top">
+
+    <a href="https://t.me/YOUR_TELEGRAM"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="social-icon"
+       aria-label="Telegram">
+
+      <svg viewBox="0 0 24 24">
+        <path fill="currentColor"
+        d="M21.8 4.2 18.7 19c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 12.5l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20.7 2.5c.9-.3 1.7.2 1.1 1.7Z"/>
+      </svg>
+
+    </a>
+
+    <a href="https://instagram.com/YOUR_INSTAGRAM"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="social-icon"
+       aria-label="Instagram">
+
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18"
+        rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="12" cy="12" r="4"
+        fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="17.5" cy="6.5" r="1.2"
+        fill="currentColor"/>
+      </svg>
+
+    </a>
+
+  </div>
+
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+
+  <div class="hero-content">
+
+    <div class="eyebrow">WELCOME TO OUR SCHOOL</div>
+
+    <h1>IMAM ALI<br><span>SCHOOL</span></h1>
+
+    <div class="gold-line"></div>
+
+    <p>
+      هر لحظه یک خاطره است،<br>
+      هر خاطره یک داستان ماندگار...
+    </p>
+
+  </div>
+
+</header>
+
+<!-- GROUP PHOTO -->
+
+<section id="gallery" class="reveal">
+
+  <div class="section-heading">
+
+    <small>OUR CLASS</small>
+
+    <h2>قاب خاطرات ما</h2>
+
+    <p>تصویری از روزهایی که همیشه در یادمان می‌مانند</p>
+
+  </div>
+
+  <div class="gallery">
+
+    <img src="images/class.jpg"
+         alt="عکس دسته جمعی کلاس">
+
+  </div>
+
+  <div class="photo-caption">
+    IMAM ALI SCHOOL — CLASS MEMORIES
+  </div>
+
+</section>
+
+<!-- STUDENTS -->
+
+<section id="students" class="reveal">
+
+  <div class="section-heading">
+
+    <small>OUR STUDENTS</small>
+
+    <h2>ستاره‌های کلاس ما</h2>
+
+    <p>پنج دوست، هزاران خاطره</p>
+
+  </div>
+
+  <div class="students">
+
+    <div class="student-card">
+
+      <img src="images/student1.jpg" alt="امیرعلی زارع">
+
+      <h3>امیرعلی زارع</h3>
+
+      <span>STUDENT 01</span>
+
+      <a href="https://instagram.com/USERNAME1"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="student-instagram"
+         aria-label="Instagram">
+
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18"
+          rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="12" cy="12" r="4"
+          fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+        </svg>
+
+      </a>
+
+    </div>
+
+    <div class="student-card">
+
+      <img src="images/student2.jpg" alt="طاها نورانی">
+
+      <h3>طاها نورانی</h3>
+
+      <span>STUDENT 02</span>
+
+      <a href="https://instagram.com/USERNAME2"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="student-instagram"
+         aria-label="Instagram">
+
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18"
+          rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="12" cy="12" r="4"
+          fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+        </svg>
+
+      </a>
+
+    </div>
+
+    <div class="student-card">
+
+      <img src="images/student3.jpg" alt="امیرعلی دروگر">
+
+      <h3>امیرعلی دروگر</h3>
+
+      <span>STUDENT 03</span>
+
+      <a href="https://instagram.com/USERNAME3"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="student-instagram"
+         aria-label="Instagram">
+
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18"
+          rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="12" cy="12" r="4"
+          fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+        </svg>
+
+      </a>
+
+    </div>
+
+    <div class="student-card">
+
+      <img src="images/student4.jpg" alt="حسام ابراهیمی">
+
+      <h3>حسام ابراهیمی</h3>
+
+      <span>STUDENT 04</span>
+
+      <a href="https://instagram.com/USERNAME4"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="student-instagram"
+         aria-label="Instagram">
+
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18"
+          rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="12" cy="12" r="4"
+          fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+        </svg>
+
+      </a>
+
+    </div>
+
+    <div class="student-card">
+
+      <img src="images/student5.jpg" alt="امیررضا رنجی">
+
+      <h3>امیررضا رنجی</h3>
+
+      <span>STUDENT 05</span>
+
+      <a href="https://instagram.com/USERNAME5"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="student-instagram"
+         aria-label="Instagram">
+
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18"
+          rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="12" cy="12" r="4"
+          fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+        </svg>
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- COUNTDOWN -->
+
+<div class="countdown-section reveal" id="countdown">
+
+  <div class="section-heading">
+
+    <small>THE FINAL DAY</small>
+
+    <h2>تا آخرین زنگ مدرسه</h2>
+
+    <p>شمارش معکوس برای یک پایان فراموش‌نشدنی</p>
+
+  </div>
+
+  <div class="timer">
+
+    <div class="timer-card">
+      <strong id="days">000</strong>
+      <span>روز</span>
+    </div>
+
+    <div class="timer-card">
+      <strong id="hours">00</strong>
+      <span>ساعت</span>
+    </div>
+
+    <div class="timer-card">
+      <strong id="minutes">00</strong>
+      <span>دقیقه</span>
+    </div>
+
+    <div class="timer-card">
+      <strong id="seconds">00</strong>
+      <span>ثانیه</span>
+    </div>
+
+  </div>
+
+  <div class="end-date">
+    ۳۱ خرداد ۱۴۰۶ | پایان دوران مدرسه
+  </div>
+
+  <p id="finished"
+     style="text-align:center;margin-top:25px;color:#d9b66c">
+  </p>
+
+</div>
+
+<!-- QUOTE -->
+
+<section class="quote reveal">
+
+  <h2>
+    شاید روزی از این مدرسه برویم،<br>
+    اما خاطراتش همیشه با ما خواهند ماند.
+  </h2>
+
+  <p>OUR MEMORIES WILL LIVE FOREVER ♥</p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <h2>IMAM ALI SCHOOL</h2>
+
+  <p>ساخته شده برای ثبت خاطرات ماندگار دوران مدرسه</p>
+
+  <p>© 2026 - 2027 | ALL MEMORIES RESERVED</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const target = new Date(2027, 5, 21, 23, 59, 59).getTime();
+
+function countdown() {
+
+  const diff = target - Date.now();
+
+  if (diff <= 0) {
+
+    document.getElementById("days").textContent = "0";
+    document.getElementById("hours").textContent = "00";
+    document.getElementById("minutes").textContent = "00";
+    document.getElementById("seconds").textContent = "00";
+
+    document.getElementById("finished").textContent =
+      "🎓 دوران مدرسه به پایان رسید؛ خاطراتمان جاودانه است!";
+
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(diff / 86400000);
+
+  document.getElementById("hours").textContent =
+    String(Math.floor(diff / 3600000) % 24).padStart(2,"0");
+
+  document.getElementById("minutes").textContent =
+    String(Math.floor(diff / 60000) % 60).padStart(2,"0");
+
+  document.getElementById("seconds").textContent =
+    String(Math.floor(diff / 1000) % 60).padStart(2,"0");
+
+}
+
+countdown();
+
+setInterval(countdown,1000);
+
+// Scroll animations
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if(entry.isIntersecting) {
+
+      entry.target.classList.add("show");
+
+      observer.unobserve(entry.target);
+
+    }
+
+  });
+
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
