@@ -294,7 +294,6 @@
       transform: translateY(0);
     }
 
-    /* هدر اصلی */
     header.hero {
       text-align: center;
       margin-bottom: 42px;
@@ -335,7 +334,6 @@
       margin: 0 auto;
     }
 
-    /* استایل عمومی کارت‌های شیشه‌ای */
     .glass-section {
       position: relative;
       background: var(--card-bg);
@@ -368,7 +366,7 @@
     }
 
     /* =========================================
-       بخش ۱: روزشمار آزادی با نوار پیشرفت
+       بخش ۱: روزشمار آزادی (حرکت کند و روان)
        ========================================= */
     .countdown-grid {
       display: grid;
@@ -402,6 +400,7 @@
       line-height: 1.1;
       font-variant-numeric: tabular-nums;
       text-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+      transition: all 0.5s ease; /* انیمیشن نرم برای تغییر عددها */
     }
 
     .time-label {
@@ -544,7 +543,7 @@
     }
 
     /* =========================================
-       بخش ۴: ویدیوی یادگاری اکیپ (حس سینما)
+       بخش ۴: ویدیوی یادگاری اکیپ
        ========================================= */
     .video-frame {
       position: relative;
@@ -661,7 +660,6 @@
       50% { height: 15px; }
     }
 
-    /* واکنش‌گرا برای موبایل */
     @media (max-width: 640px) {
       .container {
         padding: 24px 14px 90px;
@@ -694,12 +692,9 @@
 </head>
 <body class="locked">
 
-  <!-- فایل صوتی پس‌زمینه (فایل music.mp3 را کنار index.html بگذار) -->
   <audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
 
-  <!-- =========================================
-       صفحه قفل حرفه‌ای (Gatekeeper)
-       ========================================= -->
+  <!-- صفحه قفل -->
   <div id="lock-screen">
     <div class="lock-card" id="lock-card">
       <div class="lock-status-bar">
@@ -762,26 +757,22 @@
     <span id="music-label">پخش موزیک</span>
   </button>
 
-  <!-- =========================================
-       محتوای اصلی سایت
-       ========================================= -->
+  <!-- محتوای اصلی سایت -->
   <div class="container">
 
-    <!-- هدر و نام مدرسه -->
     <header class="hero">
       <div class="school-badge">
-        <span>🎓 یادگاری سال تحصیلی ۱۴۰۴ - ۱۴۰۵</span>
+        <span>🎓 یادگاری سال تحصیلی</span>
       </div>
-      <!-- اسم مدرسه خودتان را در خط پایین بنویسید -->
-      <h1 class="school-name">دبیرستان ماندگار البرز</h1>
+      <h1 class="school-name">دبیرستان ماندگار</h1>
       <p class="hero-subtitle">روزهای آخر، بهترین رفیقا و خاطراتی که هیچ‌وقت از یادمون نمیره</p>
     </header>
 
-    <!-- بخش ۱: شمارش معکوس تا پایان مدرسه -->
+    <!-- بخش ۱: روزشمار آزادی (تنظیم روی 1406/03/31 و حرکت کندتر با فاصله به‌روزرسانی 1 ثانیه) -->
     <section class="glass-section" style="text-align: center;">
       <div class="section-header">
         <h2 class="section-title">⏳ روزشمار زنگ آخر و آزادی</h2>
-        <p class="section-desc">زمان باقی‌مانده تا آخرین زنگ مدرسه</p>
+        <p class="section-desc">زمان باقی‌مانده تا ۳۱ خرداد ۱۴۰۶</p>
       </div>
 
       <div class="countdown-grid">
@@ -804,7 +795,7 @@
       </div>
 
       <div class="countdown-status" id="countdown-status">
-        در حال محاسبه ثانیه‌های باقی‌مانده تا تعطیلی...
+        شمارش معکوس به سوی تابستان و روزهای آزاد...
       </div>
     </section>
 
@@ -816,7 +807,6 @@
       </div>
 
       <div class="group-photo-wrapper">
-        <!-- فایل عکس دسته‌جمعی را با نام group.jpg کنار index.html بگذارید -->
         <img
           src="group.jpg"
           alt="عکس دسته‌جمعی دانش‌آموزان"
@@ -827,7 +817,7 @@
       <p class="group-caption">رفاقتی که از نیمکت‌های مدرسه شروع شد و تا همیشه ادامه داره</p>
     </section>
 
-    <!-- بخش ۳: ۵ نفر به صورت تک‌تک در کادر دایره‌ای -->
+    <!-- بخش ۳: ۵ نفر از اکیپ در کادر دایره‌ای -->
     <section class="glass-section">
       <div class="section-header">
         <h2 class="section-title">🔥 ۵ نفر اصلی اکیپ</h2>
@@ -835,66 +825,41 @@
       </div>
 
       <div class="squad-grid">
-        <!-- نفر اول: photo1.jpg -->
         <div class="member-card">
           <div class="avatar-ring">
-            <img
-              src="photo1.jpg"
-              alt="نفر اول"
-              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22>photo1.jpg</text></svg>';"
-            />
+            <img src="photo1.jpg" alt="photo1" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22>photo1.jpg</text></svg>';" />
           </div>
           <div class="member-name">امیرعلی</div>
           <span class="member-role">پایه ثابت همه‌جا</span>
         </div>
 
-        <!-- نفر دوم: photo2.jpg -->
         <div class="member-card">
           <div class="avatar-ring">
-            <img
-              src="photo2.jpg"
-              alt="نفر دوم"
-              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22>photo2.jpg</text></svg>';"
-            />
+            <img src="photo2.jpg" alt="photo2" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22>photo2.jpg</text></svg>';" />
           </div>
           <div class="member-name">پارسا</div>
           <span class="member-role">سلطان خنده‌های کلاس</span>
         </div>
 
-        <!-- نفر سوم: photo3.jpg -->
         <div class="member-card">
           <div class="avatar-ring">
-            <img
-              src="photo3.jpg"
-              alt="نفر سوم"
-              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22>photo3.jpg</text></svg>';"
-            />
+            <img src="photo3.jpg" alt="photo3" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22>photo3.jpg</text></svg>';" />
           </div>
           <div class="member-name">کیان</div>
           <span class="member-role">مغز متفکر اکیپ</span>
         </div>
 
-        <!-- نفر چهارم: photo4.jpg -->
         <div class="member-card">
           <div class="avatar-ring">
-            <img
-              src="photo4.jpg"
-              alt="نفر چهارم"
-              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22>photo4.jpg</text></svg>';"
-            />
+            <img src="photo4.jpg" alt="photo4" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22>photo4.jpg</text></svg>';" />
           </div>
           <div class="member-name">مبین</div>
           <span class="member-role">رفیق روزای سخت</span>
         </div>
 
-        <!-- نفر پنجم: photo5.jpg -->
         <div class="member-card">
           <div class="avatar-ring">
-            <img
-              src="photo5.jpg"
-              alt="نفر پنجم"
-              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22>photo5.jpg</text></svg>';"
-            />
+            <img src="photo5.jpg" alt="photo5" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22>photo5.jpg</text></svg>';" />
           </div>
           <div class="member-name">آرمان</div>
           <span class="member-role">بمب انرژی جمع</span>
@@ -910,7 +875,6 @@
       </div>
 
       <div class="video-frame">
-        <!-- فایل ویدیوی خود را با نام video.mp4 کنار index.html بگذارید -->
         <video id="squad-video" controls playsinline preload="metadata" poster="group.jpg">
           <source src="video.mp4" type="video/mp4" />
           مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
@@ -918,7 +882,6 @@
       </div>
     </section>
 
-    <!-- فوتر -->
     <footer>
       <button type="button" class="bell-btn" id="celebrate-btn">
         <span>🎉 بزن بریم واسه جشن پایان مدرسه!</span>
@@ -928,19 +891,13 @@
 
   </div>
 
-  <!-- کتابخانه کاغذرنگی برای دکمه جشن -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
   <script>
-    /* =================================================================
-       تنظیمات اصلی سایت (فقط این دو خط را مطابق سلیقه خودت تغییر بده)
-       ================================================================= */
-    const SITE_PASSWORD = "1405"; // رمز ورود به سایت
-    const SCHOOL_END_DATE = "2026-06-15T12:00:00"; // تاریخ پایان مدرسه به میلادی
+    const SITE_PASSWORD = "1405"; 
+    // تبدیل تاریخ شمسی 1406/03/31 به میلادی معادل (21 ژوئن 2027) برای روزشمار دقیق
+    const SCHOOL_END_DATE = "2027-06-21T12:00:00"; 
 
-    /* =================================================================
-       ۱. مدیریت صفحه قفل و پخش نرم (Fade-In) آهنگ پس‌زمینه
-       ================================================================= */
     const lockScreen = document.getElementById("lock-screen");
     const lockCard = document.getElementById("lock-card");
     const passwordInput = document.getElementById("password-input");
@@ -1015,7 +972,6 @@
       if (e.key === "Enter") unlockSite();
     });
 
-    // دکمه شناور قطع و وصل موزیک
     musicToggleBtn.addEventListener("click", () => {
       if (bgMusic.paused) {
         bgMusic.volume = 0.85;
@@ -1026,7 +982,6 @@
       }
     });
 
-    // توقف هوشمند موزیک هنگام پخش ویدیو
     squadVideo.addEventListener("play", () => {
       if (!bgMusic.paused) {
         bgMusic.pause();
@@ -1035,7 +990,7 @@
     });
 
     /* =================================================================
-       ۲. شمارش معکوس زنده تا پایان مدرسه
+       روزشمار (حرکت کند، روان و بدون متن تبریک زنگ آخر)
        ================================================================= */
     const targetTime = new Date(SCHOOL_END_DATE).getTime();
 
@@ -1048,7 +1003,7 @@
         document.getElementById("cd-hours").textContent = "00";
         document.getElementById("cd-minutes").textContent = "00";
         document.getElementById("cd-seconds").textContent = "00";
-        document.getElementById("countdown-status").textContent = "🎉 تبریک! زنگ آخر خورد و مدرسه تموم شد!";
+        document.getElementById("countdown-status").textContent = "روزشماری به پایان رسید!";
         return;
       }
 
@@ -1061,15 +1016,13 @@
       document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
       document.getElementById("cd-minutes").textContent = String(minutes).padStart(2, "0");
       document.getElementById("cd-seconds").textContent = String(seconds).padStart(2, "0");
-      document.getElementById("countdown-status").textContent = `فقط ${days} روز تا شروع تابستون و آزادی باقی مونده!`;
+      document.getElementById("countdown-status").textContent = `شمارش معکوس تا ۳۱ خرداد ۱۴۰۶ (حرکت روان و پایدار)`;
     }
 
     updateCountdown();
+    // بروزرسانی هر ۱ ثانیه (برای حرکت کند، آرام و استاندارد)
     setInterval(updateCountdown, 1000);
 
-    /* =================================================================
-       ۳. جشن کاغذرنگی
-       ================================================================= */
     document.getElementById("celebrate-btn").addEventListener("click", () => {
       if (typeof confetti === "function") {
         confetti({
