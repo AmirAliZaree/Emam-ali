@@ -13,6 +13,30 @@
 </head>
 <body>
 <canvas id="heart" width="800" height="800" aria-label="An animated heart made from love phrases"></canvas>
+<nav id="projectNav" aria-label="انتخاب انیمیشن">
+  <button id="menuToggle" type="button" aria-expanded="false">☰ انتخاب انیمیشن‌ها</button>
+  <div id="projectMenu" hidden>
+    <div class="menuHeading">گالری انیمیشن‌ها</div>
+    <a href="index.html" class="projectLink"><span>❤️</span><span><b>قلب عاشقانه</b><small>صفحه اصلی</small></span></a>
+    <a href="project-1.html" class="projectLink"><span>🦋</span><span><b>پروانه نئونی</b><small>انیمیشن شماره یک</small></span></a>
+    <a href="project-2.html" class="projectLink"><span>🌸</span><span><b>گل نقطه‌ای</b><small>انیمیشن شماره دو</small></span></a>
+  </div>
+</nav>
+<style>
+  #projectNav { position:fixed; top:16px; right:16px; z-index:5000; direction:rtl; font-family:Arial,sans-serif; }
+  #menuToggle { border:1px solid rgba(255,255,255,.2); border-radius:14px; padding:11px 16px; color:#fff; background:rgba(25,12,28,.82); backdrop-filter:blur(12px); font-size:14px; cursor:pointer; box-shadow:0 8px 28px rgba(0,0,0,.3); }
+  #projectMenu { width:min(280px, calc(100vw - 32px)); margin-top:9px; padding:12px; border:1px solid rgba(255,255,255,.14); border-radius:18px; background:rgba(18,10,23,.96); backdrop-filter:blur(16px); box-shadow:0 16px 45px rgba(0,0,0,.45); }
+  #projectMenu[hidden] { display:none; }
+  .menuHeading { color:#f7c9df; font-size:13px; padding:5px 8px 10px; }
+  .projectLink { display:flex; align-items:center; gap:12px; padding:11px 10px; margin:4px 0; border-radius:12px; color:#fff; text-decoration:none; transition:background .2s, transform .2s; }
+  .projectLink:hover { background:rgba(255,255,255,.1); transform:translateX(-3px); }
+  .projectLink > span:first-child { font-size:25px; width:34px; text-align:center; }
+  .projectLink b,.projectLink small { display:block; }
+  .projectLink b { font-size:14px; }
+  .projectLink small { margin-top:4px; color:#b9a9c1; font-size:11px; }
+  @media(max-width:480px) { #projectNav { top:10px; right:10px; } #menuToggle { font-size:12px; padding:10px 13px; } }
+</style>
+
 <script>
 (() => {
   "use strict";
@@ -236,8 +260,8 @@
 <audio id="loveMusic" src="love.mp3" loop preload="auto"></audio>
 
 <div id="startScreen">
-  <button id="startButton" type="button">𝐋𝐞𝐭'𝐬 𝐠𝐨</button>
-  <p>𝐀𝐦𝐢𝐫𝐀𝐥𝐢 𝐳𝐚𝐫𝐞</p>
+  <button id="startButton" type="button">ورود و پخش موسیقی ❤️</button>
+  <p>برای ورود، روی دکمه بزن</p>
 </div>
 
 <style>
@@ -278,6 +302,14 @@
   const startButton = document.getElementById("startButton");
   const startScreen = document.getElementById("startScreen");
   const loveMusic = document.getElementById("loveMusic");
+  const menuToggle = document.getElementById("menuToggle");
+  const projectMenu = document.getElementById("projectMenu");
+
+  menuToggle.addEventListener("click", () => {
+    const opening = projectMenu.hidden;
+    projectMenu.hidden = !opening;
+    menuToggle.setAttribute("aria-expanded", String(opening));
+  });
 
   startButton.addEventListener("click", () => {
     // Remove the entry screen immediately so the animated heart is always revealed.
@@ -290,7 +322,7 @@
       playPromise.catch(() => {
         // The heart remains visible even if love.mp3 is missing or cannot be played.
         const notice = document.createElement("div");
-        notice.textContent = "𝐀𝐦𝐢𝐫𝐀𝐥𝐢 𝐳𝐚𝐫𝐞";
+        notice.textContent = "برای پخش موسیقی، فایل love.mp3 را کنار فایل HTML قرار بده.";
         notice.style.cssText =
           "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);" +
           "max-width:90vw;padding:10px 15px;border-radius:12px;" +
