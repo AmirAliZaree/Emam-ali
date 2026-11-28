@@ -1,1037 +1,127 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اکیپ ما | سال آخر مدرسه</title>
-  <!-- فونت‌های زیبای فارسی: وزیرمتن برای متن‌ها و لاله‌زار برای تیترهای خاص -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;600;800;900&display=swap" rel="stylesheet" />
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090914">
+  <title>REFAGHAT | دنیای دونفره ما</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* =========================================
-       تنظیمات پایه و پالت رنگی مدرن
-       ========================================= */
-    :root {
-      --bg-dark: #070b14;
-      --bg-gradient-1: rgba(56, 189, 248, 0.14);
-      --bg-gradient-2: rgba(168, 85, 247, 0.14);
-      --card-bg: rgba(15, 23, 42, 0.72);
-      --card-border: rgba(255, 255, 255, 0.1);
-      --primary: #38bdf8;
-      --secondary: #a855f7;
-      --accent: #f43f5e;
-      --emerald: #10b981;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --radius-lg: 24px;
-      --radius-md: 16px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Vazirmatn', Tahoma, sans-serif;
-      background-color: var(--bg-dark);
-      background-image:
-        radial-gradient(circle at 12% 18%, var(--bg-gradient-1) 0%, transparent 45%),
-        radial-gradient(circle at 88% 82%, var(--bg-gradient-2) 0%, transparent 45%),
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-      color: var(--text-main);
-      line-height: 1.7;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    body.locked {
-      overflow: hidden;
-      height: 100vh;
-    }
-
-    /* =========================================
-       صفحه قفل حرفه‌ای (Gatekeeper UI)
-       ========================================= */
-    #lock-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background:
-        radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.18), transparent 55%),
-        radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.18), transparent 55%),
-        rgba(5, 8, 17, 0.96);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
-    }
-
-    #lock-screen.unlocked {
-      opacity: 0;
-      transform: scale(1.04);
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .lock-card {
-      position: relative;
-      background: linear-gradient(165deg, rgba(23, 33, 56, 0.88), rgba(11, 17, 32, 0.94));
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 30px;
-      padding: 40px 30px 32px;
-      width: 100%;
-      max-width: 410px;
-      text-align: center;
-      box-shadow:
-        0 30px 70px rgba(0, 0, 0, 0.7),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-
-    .lock-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 20%;
-      right: 20%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent);
-      border-radius: 2px;
-    }
-
-    .lock-status-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: var(--primary);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--primary);
-      box-shadow: 0 0 8px var(--primary);
-      animation: pulseDot 1.8s infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
-    }
-
-    .lock-shield {
-      width: 74px;
-      height: 74px;
-      margin: 0 auto 18px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.22));
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.18);
-      color: #e0f2fe;
-    }
-
-    .lock-title {
-      font-family: 'Lalezar', 'Vazirmatn', sans-serif;
-      font-size: 2rem;
-      letter-spacing: 0.4px;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .lock-subtitle {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 24px;
-    }
-
-    .input-wrapper {
-      position: relative;
-      margin-bottom: 14px;
-    }
-
-    .lock-input {
-      width: 100%;
-      padding: 15px 46px;
-      border-radius: 16px;
-      border: 1.5px solid rgba(255, 255, 255, 0.14);
-      background: rgba(5, 9, 18, 0.75);
-      color: #fff;
-      font-family: 'Vazirmatn', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 800;
-      text-align: center;
-      letter-spacing: 4px;
-      outline: none;
-      transition: all 0.25s ease;
-    }
-
-    .lock-input::placeholder {
-      letter-spacing: normal;
-      font-weight: 400;
-      font-size: 0.95rem;
-      color: #64748b;
-    }
-
-    .lock-input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.16);
-      background: rgba(8, 13, 26, 0.95);
-    }
-
-    .toggle-pass-btn {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4px;
-      transition: color 0.2s;
-    }
-
-    .toggle-pass-btn:hover {
-      color: #fff;
-    }
-
-    .lock-btn {
-      width: 100%;
-      padding: 15px;
-      border: none;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #0284c7, #7c3aed);
-      color: #ffffff;
-      font-family: 'Vazirmatn', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-      box-shadow: 0 12px 26px rgba(124, 58, 237, 0.35);
-    }
-
-    .lock-btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-      box-shadow: 0 16px 32px rgba(56, 189, 248, 0.35);
-    }
-
-    .lock-btn:active {
-      transform: translateY(0);
-    }
-
-    .lock-error {
-      color: #fb7185;
-      font-size: 0.86rem;
-      font-weight: 600;
-      min-height: 22px;
-      margin-top: 10px;
-    }
-
-    .lock-hint {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      font-size: 0.8rem;
-      color: #64748b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-8px); }
-      40%, 80% { transform: translateX(8px); }
-    }
-
-    .shake {
-      animation: shake 0.36s ease;
-    }
-
-    /* =========================================
-       محتوای اصلی سایت
-       ========================================= */
-    .container {
-      width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 40px 20px 100px;
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
-    }
-
-    body:not(.locked) .container {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    header.hero {
-      text-align: center;
-      margin-bottom: 42px;
-      padding: 20px 10px 10px;
-    }
-
-    .school-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: var(--primary);
-      padding: 6px 18px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.1);
-    }
-
-    h1.school-name {
-      font-family: 'Lalezar', 'Vazirmatn', sans-serif;
-      font-size: clamp(2.5rem, 6.2vw, 4rem);
-      font-weight: 400;
-      line-height: 1.2;
-      margin-bottom: 12px;
-      background: linear-gradient(135deg, #ffffff 15%, #7dd3fc 55%, #c084fc 95%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 6px 24px rgba(56, 189, 248, 0.2));
-    }
-
-    .hero-subtitle {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      max-width: 580px;
-      margin: 0 auto;
-    }
-
-    .glass-section {
-      position: relative;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-lg);
-      padding: 32px 26px;
-      margin-bottom: 36px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 26px;
-    }
-
-    .section-title {
-      font-family: 'Lalezar', 'Vazirmatn', sans-serif;
-      font-size: 1.85rem;
-      font-weight: 400;
-      letter-spacing: 0.3px;
-      margin-bottom: 4px;
-      color: #ffffff;
-    }
-
-    .section-desc {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-    }
-
-    /* =========================================
-       بخش ۱: روزشمار آزادی (حرکت کند و روان)
-       ========================================= */
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .time-box {
-      position: relative;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.9), rgba(7, 11, 20, 0.95));
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      border-radius: 20px;
-      padding: 22px 10px 18px;
-      text-align: center;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .time-box:hover {
-      transform: translateY(-4px);
-      border-color: rgba(56, 189, 248, 0.55);
-    }
-
-    .time-value {
-      display: block;
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      font-weight: 900;
-      color: var(--primary);
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-      text-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
-      transition: all 0.5s ease; /* انیمیشن نرم برای تغییر عددها */
-    }
-
-    .time-label {
-      display: block;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-top: 8px;
-      font-weight: 700;
-    }
-
-    .countdown-status {
-      text-align: center;
-      margin-top: 20px;
-      font-size: 0.92rem;
-      color: #cbd5e1;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      padding: 10px 18px;
-      border-radius: 12px;
-      display: inline-block;
-    }
-
-    /* =========================================
-       بخش ۲: قاب عکس دسته‌جمعی
-       ========================================= */
-    .group-photo-wrapper {
-      position: relative;
-      width: 100%;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #050811;
-      aspect-ratio: 16 / 9;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
-    }
-
-    .group-photo-wrapper img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .group-photo-wrapper:hover img {
-      transform: scale(1.03);
-    }
-
-    .photo-overlay-badge {
-      position: absolute;
-      bottom: 14px;
-      right: 14px;
-      background: rgba(7, 11, 20, 0.78);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #f8fafc;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    .group-caption {
-      text-align: center;
-      margin-top: 18px;
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: #e2e8f0;
-    }
-
-    /* =========================================
-       بخش ۳: ۵ نفر از اکیپ در کادر دایره‌ای
-       ========================================= */
-    .squad-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 22px;
-    }
-
-    .member-card {
-      flex: 1 1 175px;
-      max-width: 195px;
-      background: linear-gradient(180deg, rgba(20, 30, 52, 0.8), rgba(10, 16, 30, 0.9));
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 24px;
-      padding: 24px 14px 20px;
-      text-align: center;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .member-card:hover {
-      transform: translateY(-8px);
-      border-color: rgba(168, 85, 247, 0.55);
-      box-shadow: 0 18px 36px rgba(168, 85, 247, 0.18);
-    }
-
-    .avatar-ring {
-      position: relative;
-      width: 124px;
-      height: 124px;
-      margin: 0 auto 16px;
-      border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
-      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.25);
-      transition: transform 0.3s ease;
-    }
-
-    .member-card:hover .avatar-ring {
-      transform: scale(1.04);
-    }
-
-    .avatar-ring img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-      background-color: #0b1120;
-      border: 3px solid #0b1120;
-    }
-
-    .member-name {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .member-role {
-      font-size: 0.82rem;
-      color: #bae6fd;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.24);
-      padding: 4px 12px;
-      border-radius: 999px;
-      display: inline-block;
-      font-weight: 600;
-    }
-
-    /* =========================================
-       بخش ۴: ویدیوی یادگاری اکیپ
-       ========================================= */
-    .video-frame {
-      position: relative;
-      width: 100%;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: #03050a;
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.65),
-        0 0 0 1px rgba(56, 189, 248, 0.12);
-    }
-
-    .video-frame video {
-      width: 100%;
-      max-height: 520px;
-      display: block;
-      background: #000;
-    }
-
-    /* =========================================
-       فوتر و دکمه جشن
-       ========================================= */
-    footer {
-      text-align: center;
-      margin-top: 20px;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    .bell-btn {
-      background: linear-gradient(135deg, #0284c7, #7c3aed);
-      color: #fff;
-      border: none;
-      padding: 14px 32px;
-      border-radius: 999px;
-      font-family: 'Vazirmatn', sans-serif;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-      margin-bottom: 16px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 12px 28px rgba(124, 58, 237, 0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .bell-btn:hover {
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 16px 34px rgba(56, 189, 248, 0.38);
-    }
-
-    /* =========================================
-       کنترلر موزیک شناور با اکولایزر زنده
-       ========================================= */
-    .music-pill {
-      position: fixed;
-      bottom: 22px;
-      left: 22px;
-      z-index: 1000;
-      background: rgba(15, 23, 42, 0.88);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(56, 189, 248, 0.38);
-      color: #f8fafc;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-family: 'Vazirmatn', sans-serif;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-      transition: all 0.25s ease;
-    }
-
-    .music-pill:hover {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-    }
-
-    .equalizer {
-      display: flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 15px;
-    }
-
-    .equalizer span {
-      width: 3px;
-      height: 5px;
-      background: var(--primary);
-      border-radius: 2px;
-      transition: height 0.2s ease;
-    }
-
-    .music-pill.playing .equalizer span:nth-child(1) {
-      animation: eqBar 0.7s infinite ease-in-out;
-    }
-    .music-pill.playing .equalizer span:nth-child(2) {
-      animation: eqBar 0.5s infinite ease-in-out 0.15s;
-    }
-    .music-pill.playing .equalizer span:nth-child(3) {
-      animation: eqBar 0.8s infinite ease-in-out 0.3s;
-    }
-    .music-pill.playing .equalizer span:nth-child(4) {
-      animation: eqBar 0.6s infinite ease-in-out 0.1s;
-    }
-
-    @keyframes eqBar {
-      0%, 100% { height: 4px; }
-      50% { height: 15px; }
-    }
-
-    @media (max-width: 640px) {
-      .container {
-        padding: 24px 14px 90px;
-      }
-      .glass-section {
-        padding: 24px 16px;
-        border-radius: 20px;
-      }
-      .countdown-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-      }
-      .member-card {
-        flex: 1 1 44%;
-        max-width: 48%;
-        padding: 18px 10px;
-      }
-      .avatar-ring {
-        width: 100px;
-        height: 100px;
-      }
-      .music-pill {
-        bottom: 14px;
-        left: 14px;
-        padding: 8px 14px;
-        font-size: 0.8rem;
-      }
-    }
+    :root{--bg:#090914;--panel:rgba(255,255,255,.065);--line:rgba(255,255,255,.12);--text:#f6f4ff;--muted:#a6a2bc;--purple:#a855f7;--blue:#38bdf8}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 15%,rgba(113,44,190,.22),transparent 35%),radial-gradient(ellipse at 85% 75%,rgba(22,120,190,.18),transparent 35%),var(--bg);color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}
+    button,input,textarea{font:inherit}.hidden{display:none!important}.wrap{width:min(1120px,92%);margin:auto}
+    .glass{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 20px 70px rgba(0,0,0,.24)}
+    .login-screen{min-height:100vh;display:grid;place-items:center;padding:24px}.login-card{width:min(430px,100%);padding:38px;border-radius:28px;text-align:center;position:relative;overflow:hidden}
+    .login-card:before{content:"";position:absolute;width:220px;height:220px;background:var(--purple);filter:blur(100px);opacity:.2;top:-130px;right:-80px}
+    .logo{font-size:clamp(34px,8vw,48px);font-weight:800;letter-spacing:5px;direction:ltr;background:linear-gradient(100deg,#d8b4fe,#67e8f9);color:transparent;background-clip:text}
+    .eyebrow{font-size:11px;letter-spacing:3px;color:#b9b1d1;direction:ltr;margin-top:3px}.login-card h1{font-size:21px;margin:28px 0 7px}.sub{color:var(--muted);font-size:13px;margin:0 0 25px}
+    .field{width:100%;padding:14px 16px;border:1px solid var(--line);background:rgba(0,0,0,.24);border-radius:14px;color:white;outline:none;text-align:center}.field:focus{border-color:#b36cff;box-shadow:0 0 0 3px #a855f722}
+    .primary{border:0;border-radius:14px;padding:13px 20px;color:#fff;font-weight:700;cursor:pointer;background:linear-gradient(100deg,#9333ea,#2563eb);box-shadow:0 8px 28px #6d28d944;transition:.2s}.primary:hover{transform:translateY(-2px);filter:brightness(1.12)}.login-card .primary{width:100%;margin-top:13px}
+    .error{height:22px;color:#fda4af;font-size:12px;margin-top:8px}.hint{font-size:11px;color:#817c98;margin-top:15px}
+    header{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);background:rgba(9,9,20,.72);backdrop-filter:blur(18px)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:800;letter-spacing:3px;direction:ltr;font-size:23px;background:linear-gradient(90deg,#d8b4fe,#67e8f9);color:transparent;background-clip:text}
+    .nav-right{display:flex;align-items:center;gap:10px}.time{font-size:12px;color:var(--muted);text-align:left}.logout{background:transparent;color:#d9d4e8;border:1px solid var(--line);border-radius:11px;padding:8px 12px;cursor:pointer;font-size:12px}
+    main{padding:42px 0 60px}.hero{padding:32px;border-radius:26px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#7c3aed;filter:blur(100px);opacity:.22;left:-80px;top:-100px}
+    .tag{display:inline-flex;align-items:center;gap:7px;border:1px solid #a855f755;color:#d8b4fe;padding:6px 11px;border-radius:99px;font-size:11px}.dot{width:7px;height:7px;background:#4ade80;border-radius:50%;box-shadow:0 0 12px #4ade80}
+    .hero h1{font-size:clamp(25px,5vw,39px);margin:18px 0 8px}.hero p{color:var(--muted);margin:0;max-width:560px;font-size:14px;line-height:2}.hero-bottom{display:flex;align-items:end;justify-content:space-between;gap:20px;position:relative;z-index:1}.datebox{text-align:left;color:#c4b5fd;font-size:13px;white-space:nowrap}
+    .section-title{font-size:17px;margin:30px 0 15px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.tile{border-radius:20px;padding:21px;min-height:150px;transition:.2s}.tile:hover{transform:translateY(-4px);border-color:#a855f766}.tile .ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#9333ea33,#0ea5e933);font-size:20px;margin-bottom:15px}.tile h3{margin:0 0 5px;font-size:15px}.tile p{margin:0;color:var(--muted);font-size:12px;line-height:1.9}
+    .lower{display:grid;grid-template-columns:1.15fr .85fr;gap:15px;margin-top:15px}.panel{border-radius:20px;padding:22px}.panel h2{font-size:16px;margin:0 0 15px}.friend-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.friend-row:last-child{border:0}.avatar{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#9333ea,#2563eb);font-weight:800}.friend-row small{display:block;color:var(--muted);font-size:11px}.status{margin-right:auto;color:#86efac;font-size:11px}.note{width:100%;min-height:90px;resize:vertical;background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:13px;padding:12px;color:white;outline:none}.note-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}.note-actions small{color:var(--muted);font-size:10px}.saved{font-size:11px;color:#86efac;min-height:18px;margin-top:8px}
+    footer{text-align:center;color:#77718d;font-size:11px;padding:0 0 25px;direction:ltr}
+    @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.hero{padding:23px}.hero-bottom{align-items:start;flex-direction:column}.datebox{text-align:right}.time{display:none}}
+    @media(max-width:440px){.login-card{padding:28px 22px}.grid{grid-template-columns:1fr}.nav{height:66px}.brand{font-size:20px}.hero h1{font-size:25px}}
   </style>
 </head>
-<body class="locked">
-
-  <audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
-
-  <!-- صفحه قفل -->
-  <div id="lock-screen">
-    <div class="lock-card" id="lock-card">
-      <div class="lock-status-bar">
-        <span class="status-dot"></span>
-        <span>منطقه اختصاصی اکیپ</span>
-      </div>
-
-      <div class="lock-shield">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
-      </div>
-
-      <h2 class="lock-title">ورود به پاتوق رفقا</h2>
-      <p class="lock-subtitle">برای باز شدن قفل خاطرات و پخش موزیک، رمز عبور را وارد کن</p>
-
-      <div class="input-wrapper">
-        <input
-          type="password"
-          id="password-input"
-          class="lock-input"
-          placeholder="رمز ورود..."
-          autocomplete="off"
-        />
-        <button type="button" id="toggle-pass-btn" class="toggle-pass-btn" title="نمایش / مخفی کردن رمز">
-          <svg id="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-            <circle cx="12" cy="12" r="3"></circle>
-          </svg>
-        </button>
-      </div>
-
-      <button type="button" id="unlock-btn" class="lock-btn">
-        <span>باز کردن قفل و ورود</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="19" y1="12" x2="5" y2="12"></line>
-          <polyline points="12 19 5 12 12 5"></polyline>
-        </svg>
-      </button>
-
-      <div class="lock-error" id="lock-error"></div>
-
-      <div class="lock-hint">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="10"></circle>
-          <line x1="12" y1="16" x2="12" y2="12"></line>
-          <line x1="12" y1="8" x2="12.01" y2="8"></line>
-        </svg>
-        <span>با زدن دکمه ورود، آهنگ خودکار پخش می‌شود</span>
-      </div>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card glass">
+      <div class="logo">REFAGHAT</div>
+      <div class="eyebrow">A PRIVATE WORLD FOR TWO FRIENDS</div>
+      <h1>به دنیای دونفره‌تون خوش اومدید</h1>
+      <p class="sub">برای ورود، رمز مشترک خودتون رو وارد کنید.</p>
+      <form id="loginForm">
+        <input id="password" class="field" type="password" placeholder="رمز ورود" autocomplete="current-password" required>
+        <button class="primary" type="submit">ورود به سایت <span aria-hidden="true">←</span></button>
+        <div id="error" class="error"></div>
+      </form>
+      <div class="hint">فضای اختصاصی رفاقت شما دو نفر ✦</div>
     </div>
+  </section>
+
+  <div id="app" class="hidden">
+    <header><div class="wrap nav">
+      <div class="brand">REFAGHAT</div>
+      <div class="nav-right"><div class="time" id="clock">--:--</div><button class="logout" id="logout">خروج از حساب ↗</button></div>
+    </div></header>
+    <main class="wrap">
+      <section class="hero glass">
+        <div class="hero-bottom">
+          <div>
+            <span class="tag"><span class="dot"></span> فضای خصوصی شما فعال است</span>
+            <h1>رفاقت یعنی <span style="background:linear-gradient(90deg,#d8b4fe,#67e8f9);color:transparent;background-clip:text">همیشه کنار هم بودن</span></h1>
+            <p>اینجا گوشه‌ای از دنیای خودتونه؛ جایی برای ثبت خاطره‌ها، نگه‌داشتن لحظه‌های خوب و ساختن داستان‌های جدید.</p>
+          </div>
+          <div class="datebox"><div id="date">در حال دریافت تاریخ…</div><div id="clock2" style="margin-top:6px;color:#aaa4c1"></div></div>
+        </div>
+      </section>
+
+      <h2 class="section-title">دنیای ما</h2>
+      <section class="grid">
+        <article class="tile glass"><div class="ico">📸</div><h3>گالری خاطرات</h3><p>عکس‌ها و لحظه‌های به‌یادماندنی‌تون رو اینجا جمع کنید.</p></article>
+        <article class="tile glass"><div class="ico">💬</div><h3>حرف‌های خودمونی</h3><p>یک جای ساده برای پیام‌ها و حرف‌های دوستانه.</p></article>
+        <article class="tile glass"><div class="ico">🎯</div><h3>هدف‌های دونفره</h3><p>برنامه‌ها و کارهایی که دوست دارید با هم انجام بدید.</p></article>
+      </section>
+
+      <section class="lower">
+        <div class="panel glass">
+          <h2>👥 اعضای این رفاقت</h2>
+          <div class="friend-row"><div class="avatar">۱</div><div><strong>رفیق اول</strong><small>عضو اصلی REFAGHAT</small></div><span class="status">● آنلاین</span></div>
+          <div class="friend-row"><div class="avatar">۲</div><div><strong>رفیق دوم</strong><small>عضو اصلی REFAGHAT</small></div><span class="status">● آنلاین</span></div>
+        </div>
+        <div class="panel glass">
+          <h2>📝 یادداشت دونفره</h2>
+          <textarea id="note" class="note" placeholder="یه یادداشت یا خاطره کوتاه بنویسید..."></textarea>
+          <div class="note-actions"><small>یادداشت فقط در همین مرورگر ذخیره می‌شود.</small><button class="primary" id="saveNote" style="padding:9px 14px;font-size:12px">ذخیره</button></div>
+          <div id="saved" class="saved"></div>
+        </div>
+      </section>
+    </main>
+    <footer>MADE WITH FRIENDSHIP · REFAGHAT</footer>
   </div>
+<script>
+  // نسخه نمایشی: این رمز فقط برای تست است و امنیت واقعی ایجاد نمی‌کند.
+  // پیش از انتشار عمومی، ورود را به احراز هویت سمت سرور منتقل کنید.
+  const DEMO_PASSWORD = "refaghat1405";
+  const loginScreen = document.getElementById("loginScreen");
+  const app = document.getElementById("app");
+  function showApp(){loginScreen.classList.add("hidden");app.classList.remove("hidden");}
+  document.getElementById("loginForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const value=document.getElementById("password").value;
+    if(value===DEMO_PASSWORD){sessionStorage.setItem("refaghat-demo-login","1");showApp();document.getElementById("error").textContent="";}
+    else document.getElementById("error").textContent="رمز ورود درست نیست؛ دوباره امتحان کنید.";
+  });
+  document.getElementById("logout").addEventListener("click",()=>{sessionStorage.removeItem("refaghat-demo-login");app.classList.add("hidden");loginScreen.classList.remove("hidden");document.getElementById("password").value="";});
+  if(sessionStorage.getItem("refaghat-demo-login")==="1")showApp();
 
-  <!-- دکمه کنترل موزیک شناور -->
-  <button type="button" id="music-toggle-btn" class="music-pill" title="قطع و وصل آهنگ">
-    <div class="equalizer">
-      <span></span><span></span><span></span><span></span>
-    </div>
-    <span id="music-label">پخش موزیک</span>
-  </button>
-
-  <!-- محتوای اصلی سایت -->
-  <div class="container">
-
-    <header class="hero">
-      <div class="school-badge">
-        <span>🎓 یادگاری سال تحصیلی</span>
-      </div>
-      <h1 class="school-name">دبیرستان ماندگار</h1>
-      <p class="hero-subtitle">روزهای آخر، بهترین رفیقا و خاطراتی که هیچ‌وقت از یادمون نمیره</p>
-    </header>
-
-    <!-- بخش ۱: روزشمار آزادی (تنظیم روی 1406/03/31 و حرکت کندتر با فاصله به‌روزرسانی 1 ثانیه) -->
-    <section class="glass-section" style="text-align: center;">
-      <div class="section-header">
-        <h2 class="section-title">⏳ روزشمار زنگ آخر و آزادی</h2>
-        <p class="section-desc">زمان باقی‌مانده تا ۳۱ خرداد ۱۴۰۶</p>
-      </div>
-
-      <div class="countdown-grid">
-        <div class="time-box">
-          <span class="time-value" id="cd-days">00</span>
-          <span class="time-label">روز</span>
-        </div>
-        <div class="time-box">
-          <span class="time-value" id="cd-hours">00</span>
-          <span class="time-label">ساعت</span>
-        </div>
-        <div class="time-box">
-          <span class="time-value" id="cd-minutes">00</span>
-          <span class="time-label">دقیقه</span>
-        </div>
-        <div class="time-box">
-          <span class="time-value" id="cd-seconds">00</span>
-          <span class="time-label">ثانیه</span>
-        </div>
-      </div>
-
-      <div class="countdown-status" id="countdown-status">
-        شمارش معکوس به سوی تابستان و روزهای آزاد...
-      </div>
-    </section>
-
-    <!-- بخش ۲: عکس دسته‌جمعی -->
-    <section class="glass-section">
-      <div class="section-header">
-        <h2 class="section-title">📸 قاب یادگاری دسته‌جمعی</h2>
-        <p class="section-desc">همه بچه‌ها کنار هم در یک قاب</p>
-      </div>
-
-      <div class="group-photo-wrapper">
-        <img
-          src="group.jpg"
-          alt="عکس دسته‌جمعی دانش‌آموزان"
-          onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%22675%22 viewBox=%220 0 1200 675%22><rect width=%221200%22 height=%22675%22 fill=%22%230b1324%22/><text x=%2250%25%22 y=%2246%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2234%22 font-weight=%22bold%22 text-anchor=%22middle%22>محل قرارگیری عکس دسته‌جمعی</text><text x=%2250%25%22 y=%2255%25%22 fill=%22%2394a3b8%22 font-family=%22Tahoma%22 font-size=%2222%22 text-anchor=%22middle%22>فایل عکس خود را با نام group.jpg کنار index.html قرار دهید</text></svg>';"
-        />
-        <div class="photo-overlay-badge">✨ بهترین جمع دنیا</div>
-      </div>
-      <p class="group-caption">رفاقتی که از نیمکت‌های مدرسه شروع شد و تا همیشه ادامه داره</p>
-    </section>
-
-    <!-- بخش ۳: ۵ نفر از اکیپ در کادر دایره‌ای -->
-    <section class="glass-section">
-      <div class="section-header">
-        <h2 class="section-title">🔥 ۵ نفر اصلی اکیپ</h2>
-        <p class="section-desc">اعضای ثابت جمع ما</p>
-      </div>
-
-      <div class="squad-grid">
-        <div class="member-card">
-          <div class="avatar-ring">
-            <img src="photo1.jpg" alt="photo1" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22>photo1.jpg</text></svg>';" />
-          </div>
-          <div class="member-name">امیرعلی</div>
-          <span class="member-role">پایه ثابت همه‌جا</span>
-        </div>
-
-        <div class="member-card">
-          <div class="avatar-ring">
-            <img src="photo2.jpg" alt="photo2" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22>photo2.jpg</text></svg>';" />
-          </div>
-          <div class="member-name">پارسا</div>
-          <span class="member-role">سلطان خنده‌های کلاس</span>
-        </div>
-
-        <div class="member-card">
-          <div class="avatar-ring">
-            <img src="photo3.jpg" alt="photo3" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22>photo3.jpg</text></svg>';" />
-          </div>
-          <div class="member-name">کیان</div>
-          <span class="member-role">مغز متفکر اکیپ</span>
-        </div>
-
-        <div class="member-card">
-          <div class="avatar-ring">
-            <img src="photo4.jpg" alt="photo4" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22>photo4.jpg</text></svg>';" />
-          </div>
-          <div class="member-name">مبین</div>
-          <span class="member-role">رفیق روزای سخت</span>
-        </div>
-
-        <div class="member-card">
-          <div class="avatar-ring">
-            <img src="photo5.jpg" alt="photo5" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%230f172a%22/><text x=%2250%25%22 y=%2252%25%22 fill=%22%2338bdf8%22 font-family=%22Tahoma%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22>photo5.jpg</text></svg>';" />
-          </div>
-          <div class="member-name">آرمان</div>
-          <span class="member-role">بمب انرژی جمع</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- بخش ۴: ویدیوی یادگاری -->
-    <section class="glass-section">
-      <div class="section-header">
-        <h2 class="section-title">🎬 ویدیوی یادگاری اکیپ</h2>
-        <p class="section-desc">لحظه‌های ناب و فراموش‌نشدنی ما</p>
-      </div>
-
-      <div class="video-frame">
-        <video id="squad-video" controls playsinline preload="metadata" poster="group.jpg">
-          <source src="video.mp4" type="video/mp4" />
-          مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
-        </video>
-      </div>
-    </section>
-
-    <footer>
-      <button type="button" class="bell-btn" id="celebrate-btn">
-        <span>🎉 بزن بریم واسه جشن پایان مدرسه!</span>
-      </button>
-      <p>ساخته‌شده با عشق و رفاقت • ماندگار در خاطرات</p>
-    </footer>
-
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-
-  <script>
-    const SITE_PASSWORD = "1405"; 
-    // تبدیل تاریخ شمسی 1406/03/31 به میلادی معادل (21 ژوئن 2027) برای روزشمار دقیق
-    const SCHOOL_END_DATE = "2027-06-21T12:00:00"; 
-
-    const lockScreen = document.getElementById("lock-screen");
-    const lockCard = document.getElementById("lock-card");
-    const passwordInput = document.getElementById("password-input");
-    const togglePassBtn = document.getElementById("toggle-pass-btn");
-    const unlockBtn = document.getElementById("unlock-btn");
-    const lockError = document.getElementById("lock-error");
-    const bgMusic = document.getElementById("bg-music");
-    const musicToggleBtn = document.getElementById("music-toggle-btn");
-    const musicLabel = document.getElementById("music-label");
-    const squadVideo = document.getElementById("squad-video");
-
-    let isMusicPlaying = false;
-
-    function updateMusicUI(playing) {
-      isMusicPlaying = playing;
-      if (playing) {
-        musicToggleBtn.classList.add("playing");
-        musicLabel.textContent = "موزیک در حال پخش";
-      } else {
-        musicToggleBtn.classList.remove("playing");
-        musicLabel.textContent = "پخش موزیک";
-      }
-    }
-
-    function fadeInAudio(audioElement) {
-      audioElement.volume = 0;
-      const playPromise = audioElement.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => {
-            updateMusicUI(true);
-            let vol = 0;
-            const fadeInterval = setInterval(() => {
-              if (vol < 0.85) {
-                vol = Math.min(0.85, vol + 0.05);
-                audioElement.volume = vol;
-              } else {
-                clearInterval(fadeInterval);
-              }
-            }, 80);
-          })
-          .catch(() => {
-            updateMusicUI(false);
-          });
-      }
-    }
-
-    function unlockSite() {
-      const entered = passwordInput.value.trim();
-      if (entered === SITE_PASSWORD) {
-        lockError.textContent = "";
-        lockScreen.classList.add("unlocked");
-        document.body.classList.remove("locked");
-        fadeInAudio(bgMusic);
-      } else {
-        lockError.textContent = "رمز اشتباهه داداش! دوباره امتحان کن";
-        lockCard.classList.remove("shake");
-        void lockCard.offsetWidth;
-        lockCard.classList.add("shake");
-        passwordInput.value = "";
-        passwordInput.focus();
-      }
-    }
-
-    togglePassBtn.addEventListener("click", () => {
-      const isHidden = passwordInput.type === "password";
-      passwordInput.type = isHidden ? "text" : "password";
-    });
-
-    unlockBtn.addEventListener("click", unlockSite);
-    passwordInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") unlockSite();
-    });
-
-    musicToggleBtn.addEventListener("click", () => {
-      if (bgMusic.paused) {
-        bgMusic.volume = 0.85;
-        bgMusic.play().then(() => updateMusicUI(true));
-      } else {
-        bgMusic.pause();
-        updateMusicUI(false);
-      }
-    });
-
-    squadVideo.addEventListener("play", () => {
-      if (!bgMusic.paused) {
-        bgMusic.pause();
-        updateMusicUI(false);
-      }
-    });
-
-    /* =================================================================
-       روزشمار (حرکت کند، روان و بدون متن تبریک زنگ آخر)
-       ================================================================= */
-    const targetTime = new Date(SCHOOL_END_DATE).getTime();
-
-    function updateCountdown() {
-      const now = Date.now();
-      const diff = targetTime - now;
-
-      if (diff <= 0) {
-        document.getElementById("cd-days").textContent = "00";
-        document.getElementById("cd-hours").textContent = "00";
-        document.getElementById("cd-minutes").textContent = "00";
-        document.getElementById("cd-seconds").textContent = "00";
-        document.getElementById("countdown-status").textContent = "روزشماری به پایان رسید!";
-        return;
-      }
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / 1000 / 60) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
-
-      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
-      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("cd-minutes").textContent = String(minutes).padStart(2, "0");
-      document.getElementById("cd-seconds").textContent = String(seconds).padStart(2, "0");
-      document.getElementById("countdown-status").textContent = `شمارش معکوس تا ۳۱ خرداد ۱۴۰۶ (حرکت روان و پایدار)`;
-    }
-
-    updateCountdown();
-    // بروزرسانی هر ۱ ثانیه (برای حرکت کند، آرام و استاندارد)
-    setInterval(updateCountdown, 1000);
-
-    document.getElementById("celebrate-btn").addEventListener("click", () => {
-      if (typeof confetti === "function") {
-        confetti({
-          particleCount: 110,
-          spread: 75,
-          origin: { y: 0.7 }
-        });
-      }
-    });
-  </script>
+  const note=document.getElementById("note");
+  note.value=localStorage.getItem("refaghat-note")||"";
+  document.getElementById("saveNote").addEventListener("click",()=>{
+    localStorage.setItem("refaghat-note",note.value);
+    document.getElementById("saved").textContent="یادداشت در این مرورگر ذخیره شد ✓";
+  });
+  function updateTime(){
+    const now=new Date();
+    const opts={timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false};
+    const clock=new Intl.DateTimeFormat("fa-IR",opts).format(now);
+    const date=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{timeZone:"Asia/Tehran",weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(now);
+    document.getElementById("clock").textContent=clock;
+    document.getElementById("clock2").textContent="ساعت ایران: "+clock;
+    document.getElementById("date").textContent=date;
+  }
+  updateTime();setInterval(updateTime,1000);
+</script>
 </body>
 </html>
