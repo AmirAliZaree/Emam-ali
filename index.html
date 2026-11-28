@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Heart</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; min-height: 100%; background: #060208; }
+  body { display: grid; place-items: center; min-height: 100vh; overflow: hidden; }
+  canvas { display: block; width: min(100vw, 100vh, 800px); height: min(100vw, 100vh, 800px); }
+</style>
+</head>
+<body>
+<canvas id="heart" width="800" height="800" aria-label="An animated heart made from love phrases"></canvas>
+<script>
+(() => {
+  "use strict";
+
+  const SC = 21, OY = 20, DURATION = 10, TICK = 16;
+  const ANIM = 42, LIFT = 34, GAP = 7;
+  const SIZES = [9, 10, 11, 12], FONT = "Arial";
+  const BG = "#060208", FLASH = [1.0, 0.78, 0.78];
+  const PHRASES = [
+    "I love you", "Seni seviyorum", "Te amo", "Je t'aime",
+    "Ich liebe dich", "Ti amo", "Eu te amo", "Я тебя люблю",
+    "사랑해", "愛してる", "我爱你", "मैं तुमसे प्यार करता हूँ",
+    "Σ' αγαπώ", "Ik hou van jou", "Jag älskar dig", "Kocham cię",
+    "ฉันรักเธอ", "Anh yêu em", "Aku cinta kamu", "Я тебе кохаю"
+  ];
+
+  const canvas = document.getElementById("heart");
+  const ctx = canvas.getContext("2d");
+  const W = 800, H = 800;
+  const bgc = [6/255, 2/255, 8/255];
+
+  // Deterministic random generator, matching the repeatable feel of the Python version.
+  let seed = 11;
+  function random() {
+    seed |= 0;
+    seed = seed + 0x6D2B79F5 | 0;
+    let z = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    z = z + Math.imul(z ^ z >>> 7, 61 | z) ^ z;
+    return ((z ^ z >>> 14) >>> 0) / 4294967296;
+  }
+  const choice = a => a[Math.floor(random() * a.length)];
+  const uniform = (a, b) => a + random() * (b - a);
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+  const dim = (c, k) => c.map(v => v * k);
+  const hex = c => "#" + c.map(v => Math.round(clamp(v) * 255).toString(16).padStart(2, "0")).join("");
+
+  function heart(a) {
+    const x = 16 * Math.pow(Math.sin(a), 3);
+    const y = 13 * Math.cos(a) - 5 * Math.cos(2*a) - 2 * Math.cos(3*a) - Math.cos(4*a);
+    return [x * SC, y * SC + OY];
+  }
+  const poly = Array.from({length: 720}, (_, i) => heart(2 * Math.PI * i / 720));
+  const edges = poly.map((p, i) => [p, poly[(i + 1) % poly.length]]);
+  const ys = poly.map(p => p[1]);
+  const YMAX = Math.max(...ys), YMIN = Math.min(...ys), CY = (YMAX + YMIN) / 2;
+
+  function spans(y) {
+    const xs = [];
+    for (const [[x1,y1],[x2,y2]] of edges) {
+      if ((y1 <= y && y < y2) || (y2 <= y && y < y1))
+        xs.push(x1 + (y-y1) * (x2-x1) / (y2-y1));
+    }
+    xs.sort((a,b) => a-b);
+    const result = [];
+    for (let i=0; i+1<xs.length; i+=2) result.push([xs[i], xs[i+1]]);
+    return result;
+  }
+  function intersect(A, B) {
+    const out = [];
+    for (const a of A) for (const b of B) {
+      const lo = Math.max(a[0],b[0]), hi = Math.min(a[1],b[1]);
+      if (hi-lo > 14) out.push([lo,hi]);
+    }
+    return out;
+  }
+  function* phraseCycle() {
+    while (true) {
+      const order = PHRASES.slice();
+      for (let i=order.length-1; i>0; i--) {
+        const j=Math.floor(random()*(i+1));
+        [order[i],order[j]]=[order[j],order[i]];
+      }
+      yield* order;
+    }
+  }
+  function setFont(size) { ctx.font = `bold ${size}px ${FONT}`; }
+  function measure(text, size) { setFont(size); return ctx.measureText(text).width; }
+
+  function mathDist(x,y) {
+    return Math.hypot(x/(16*SC), (y-CY)/(14.5*SC));
+  }
+  function build() {
+    const cycle = phraseCycle();
+    const rowH = Math.max(...SIZES.map(z => {
+      setFont(z);
+      return 14; // Approximate Arial line spacing, with the original 4px row gap below.
+    })) + 4;
+    const half = rowH / 2;
+    const placed = [];
+    for (let y=YMAX-half; y>YMIN+half; y-=rowH) {
+      const row = intersect(spans(y+half), spans(y-half));
+      for (let [lo0,hi0] of row) {
+        const lo=lo0+4, hi=hi0-4;
+        let cur=lo+uniform(0,8);
+        const line=[];
+        while (true) {
+          let fit=null;
+          for (let k=0;k<10;k++) {
+            const text=cycle.next().value, size=choice(SIZES), w=measure(text,size);
+            if (cur+w<=hi) { fit={text,size,w}; break; }
+          }
+          if (!fit) break;
+          line.push({x:cur+fit.w/2,text:fit.text,size:fit.size,w:fit.w});
+          cur+=fit.w+GAP;
+        }
+        if (!line.length) continue;
+        if (line.length>1) {
+          const left=hi-(line[line.length-1].x+line[line.length-1].w/2);
+          line.forEach((it,i)=>it.x+=left*i/(line.length-1));
+        } else line[0].x=(lo+hi)/2;
+        line.forEach((it,i)=>placed.push({
+          x:it.x,y,text:it.text,size:it.size,edge:i===0||i===line.length-1
+        }));
+      }
+    }
+
+    const wine=[0.58,0,0.09], crimson=[0.90,0.05,0.14], blood=[0.98,0.10,0.16];
+    for (const p of placed) {
+      const rad=Math.min(1,mathDist(p.x,p.y));
+      let base=mix(wine,crimson,0.25+0.75*rad);
+      base=mix(base,blood,random()*0.35+(p.edge?0.3:0));
+      p.color=base.map(v=>Math.min(1,v));
+      p.rad=rad;
+    }
+    const edgeItems=placed.filter(p=>p.edge);
+    const innerItems=placed.filter(p=>!p.edge);
+    edgeItems.sort((a,b)=>(Math.atan2(a.x,a.y-CY)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-
+                            (Math.atan2(b.x,b.y-CY)%(2*Math.PI)+2*Math.PI)%(2*Math.PI));
+    innerItems.sort((a,b)=>(-a.rad+uniform(0,0.08))-(-b.rad+uniform(0,0.08)));
+    return edgeItems.concat(innerItems);
+  }
+
+  const order=build();
+  const active=[];
+  const mainItems=[];
+  let index=0, spawning=true;
+  const rate=order.length/(DURATION*1000/TICK);
+  let accumulator=0;
+
+  function drawText(text,x,y,size,color) {
+    setFont(size);
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
+    ctx.fillStyle=color;
+    ctx.fillText(text,x,y);
+  }
+  function spawn(p) {
+    p.f=0; p.dx=uniform(-10,10);
+    p.shadow={}; p.halo={}; p.main={};
+    mainItems.push(p);
+    active.push(p);
+  }
+  function animate(p) {
+    p.f++;
+    const u=clamp(p.f/ANIM), e=1-Math.pow(1-u,3);
+    const c=p.color, x=p.x+W/2, y=H/2-p.y;
+    const hover=(1-e)*LIFT, px=x+p.dx*(1-e), py=y-hover;
+    const shadowColor=hex(mix(bgc,dim(c,0.30),e));
+    const haloColor=hex(mix(bgc,dim(c,0.20),e*e));
+    const flash=0.75*Math.sin(Math.PI*clamp((u-0.55)/0.45));
+    const col=mix(mix(bgc,c,Math.pow(e,1.5)),FLASH,flash);
+    ctx.save();
+    drawText(p.text,px+2,py+3,p.size,shadowColor);
+    drawText(p.text,px,py,p.size+1,haloColor);
+    drawText(p.text,px,py,p.size,hex(col));
+    ctx.restore();
+    return u<1;
+  }
+  function shimmer() {
+    if (!mainItems.length) return;
+    const p=choice(mainItems);
+    const now=performance.now();
+    p.shimmerUntil=now+260;
+    requestAnimationFrame(paint);
+    setTimeout(() => requestAnimationFrame(paint),260);
+    setTimeout(shimmer,140);
+  }
+  function paint() {
+    ctx.clearRect(0,0,W,H);
+    const now=performance.now();
+    for (const p of mainItems) {
+      const x=p.x+W/2, y=H/2-p.y;
+      const color=p.shimmerUntil>now ? hex(mix(p.color,FLASH,0.6)) : hex(p.color);
+      drawText(p.text,x,y,p.size,color);
+    }
+  }
+
+  function step() {
+    if (spawning) {
+      accumulator+=rate;
+      while (accumulator>=1 && index<order.length) {
+        accumulator-=1;
+        spawn(order[index++]);
+      }
+      if (index>=order.length) spawning=false;
+    }
+
+    ctx.clearRect(0,0,W,H);
+    const keep=[];
+    for (const p of active) if (animate(p)) keep.push(p);
+    active.length=0;
+    active.push(...keep);
+
+    if (!spawning && active.length===0) {
+      paint();
+      shimmer();
+      return;
+    }
+    setTimeout(step,TICK);
+  }
+
+  // Keep the 800×800 drawing crisp on high-density displays while scaling responsively.
+  const dpr=Math.max(1,window.devicePixelRatio||1);
+  canvas.width=W*dpr; canvas.height=H*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  step();
+})();
+</script>
+</body>
+</html>
