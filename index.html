@@ -1,108 +1,21 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#060208">
-<title>گالری انیمیشن‌ها</title>
+<title>Love Heart</title>
 <style>
   * { box-sizing: border-box; }
-  html, body {
-    margin: 0; width: 100%; height: 100%; min-height: 100%;
-    overflow: hidden; background: #060208;
-  }
-  body { font-family: Arial, sans-serif; }
-  .scene {
-    position: fixed; inset: 0; display: none;
-    align-items: center; justify-content: center; overflow: hidden;
-  }
-  .scene.active { display: flex; }
-  #view-heart { background: #060208; }
-  #view-butterfly { background: #03030b; }
-  #view-flower { background: #050407; }
-  canvas {
-    display: block;
-    width: min(100vw, 100vh, 800px);
-    height: min(100vw, 100vh, 800px);
-    max-width: 100vw; max-height: 100vh;
-  }
-
-  /* همان منوی جمع‌وجور نسخه قبلی */
-  #projectNav {
-    position: fixed; top: 16px; right: 16px; z-index: 5000;
-    direction: rtl; font-family: Arial, sans-serif;
-  }
-  #menuToggle {
-    border: 1px solid rgba(255,255,255,.2); border-radius: 14px;
-    padding: 11px 16px; color: #fff; background: rgba(25,12,28,.82);
-    backdrop-filter: blur(12px); font-size: 14px; cursor: pointer;
-    box-shadow: 0 8px 28px rgba(0,0,0,.3);
-  }
-  #projectMenu {
-    width: min(280px, calc(100vw - 32px)); margin-top: 9px; padding: 12px;
-    border: 1px solid rgba(255,255,255,.14); border-radius: 18px;
-    background: rgba(18,10,23,.96); backdrop-filter: blur(16px);
-    box-shadow: 0 16px 45px rgba(0,0,0,.45);
-  }
-  #projectMenu[hidden] { display: none; }
-  .menuHeading { color: #f7c9df; font-size: 13px; padding: 5px 8px 10px; }
-  .projectLink {
-    width: 100%; display: flex; align-items: center; gap: 12px;
-    padding: 11px 10px; margin: 4px 0; border: 0; border-radius: 12px;
-    color: #fff; background: transparent; text-align: right;
-    font: inherit; cursor: pointer; transition: background .2s, transform .2s;
-  }
-  .projectLink:hover, .projectLink.selected {
-    background: rgba(255,255,255,.1); transform: translateX(-3px);
-  }
-  .projectLink > span:first-child {
-    font-size: 25px; width: 34px; text-align: center;
-  }
-  .projectLink b, .projectLink small { display: block; }
-  .projectLink b { font-size: 14px; }
-  .projectLink small { margin-top: 4px; color: #b9a9c1; font-size: 11px; }
-  @media(max-width:480px) {
-    #projectNav { top: 10px; right: 10px; }
-    #menuToggle { font-size: 12px; padding: 10px 13px; }
-  }
+  html, body { margin: 0; width: 100%; min-height: 100%; background: #060208; }
+  body { display: grid; place-items: center; min-height: 100vh; overflow: hidden; }
+  canvas { display: block; width: min(100vw, 100vh, 800px); height: min(100vw, 100vh, 800px); }
 </style>
 </head>
 <body>
-
-<main>
-  <section class="scene active" id="view-heart" aria-label="قلب عاشقانه">
-    <canvas id="heart" width="800" height="800" aria-label="قلب عاشقانه"></canvas>
-  </section>
-  <section class="scene" id="view-butterfly" aria-label="پروانه نئونی">
-    <canvas id="art" width="800" height="800" aria-label="پروانه نئونی"></canvas>
-  </section>
-  <section class="scene" id="view-flower" aria-label="گل نقطه‌ای">
-    <canvas id="flower" width="800" height="800" aria-label="گل نقطه‌ای"></canvas>
-  </section>
-</main>
-
-<nav id="projectNav" aria-label="انتخاب انیمیشن">
-  <button id="menuToggle" type="button" aria-expanded="false">☰ انتخاب انیمیشن‌ها</button>
-  <div id="projectMenu" hidden>
-    <div class="menuHeading">گالری انیمیشن‌ها</div>
-    <button class="projectLink selected" type="button" data-view="heart">
-      <span>❤️</span><span><b>قلب عاشقانه</b><small>صفحه اصلی</small></span>
-    </button>
-    <button class="projectLink" type="button" data-view="butterfly">
-      <span>🦋</span><span><b>پروانه نئونی</b><small>انیمیشن شماره یک</small></span>
-    </button>
-    <button class="projectLink" type="button" data-view="flower">
-      <span>🌸</span><span><b>گل نقطه‌ای</b><small>انیمیشن شماره دو</small></span>
-    </button>
-  </div>
-</nav>
-
-<audio id="siteMusic" src="love.mp3" loop preload="auto"></audio>
-
+<canvas id="heart" width="800" height="800" aria-label="An animated heart made from love phrases"></canvas>
 <script>
-/* انیمیشن قلب - کد اصلی */
-(function () {
-"use strict";
+(() => {
+  "use strict";
 
   const SC = 21, OY = 20, DURATION = 10, TICK = 16;
   const ANIM = 42, LIFT = 34, GAP = 7;
@@ -318,427 +231,64 @@
   ctx.setTransform(dpr,0,0,dpr,0,0);
   step();
 })();
-
-/* انیمیشن پروانه - فقط اولین بار که انتخاب شود اجرا می‌شود */
-let butterflyStarted = false;
-function initButterfly() {
-  if (butterflyStarted) return;
-  butterflyStarted = true;
-"use strict";
-
-  const W = 800, H = 800, OY = -30;
-  const canvas = document.getElementById("art");
-  const ctx = canvas.getContext("2d");
-
-  // Deterministic pseudo-random generator, equivalent in purpose to the seeded Python RNG.
-  let seed = 12;
-  function random() {
-    seed |= 0;
-    seed = seed + 0x6D2B79F5 | 0;
-    let z = Math.imul(seed ^ seed >>> 15, 1 | seed);
-    z = z + Math.imul(z ^ z >>> 7, 61 | z) ^ z;
-    return ((z ^ z >>> 14) >>> 0) / 4294967296;
-  }
-  const uniform = (min, max) => min + random() * (max - min);
-
-  const mix = (a, b, amount) =>
-    a.map((value, i) => value + (b[i] - value) * amount);
-
-  const toHex = color => "#" + color.map(value =>
-    Math.round(Math.max(0, Math.min(1, value)) * 255)
-      .toString(16).padStart(2, "0")
-  ).join("");
-
-  function butterfly(a, scale) {
-    const radius = (
-      Math.exp(Math.cos(a)) -
-      2 * Math.cos(4 * a) +
-      Math.pow(Math.sin(a / 12), 5)
-    ) * scale;
-
-    return [radius * Math.sin(a), radius * Math.cos(a) + OY];
-  }
-
-  function makeArtwork() {
-    const points = Array.from({ length: 5600 }, () => ({
-      angle: uniform(0, 2 * Math.PI),
-      scale: uniform(3, 92)
-    })).sort((a, b) => a.scale - b.scale);
-
-    return points.map(({ angle, scale }) => {
-      const [x, y] = butterfly(angle, scale);
-      const direction =
-        Math.atan2(y - OY, x) + uniform(-0.18, 0.18);
-      const length = uniform(3, 8);
-
-      let color;
-      if (scale < 41) {
-        color = mix(
-          [0.32, 0.95, 1.0],
-          [0.22, 0.42, 1.0],
-          scale / 41
-        );
-      } else if (scale < 74) {
-        color = mix(
-          [0.22, 0.42, 1.0],
-          [0.88, 0.20, 1.0],
-          (scale - 41) / 33
-        );
-      } else {
-        let amount = (scale - 74) / 18;
-        amount = amount * amount * (3 - 2 * amount);
-        color = mix(
-          [0.88, 0.20, 1.0],
-          [0.24, 0.025, 0.42],
-          amount
-        );
-      }
-
-      return {
-        x1: x, y1: y,
-        x2: x + length * Math.cos(direction),
-        y2: y + length * Math.sin(direction),
-        color: toHex(color),
-        width: uniform(0.7, 1.3)
-      };
-    });
-  }
-
-  const strokes = makeArtwork();
-  let index = 0;
-  const batchSize = 22; // Slower, smoother butterfly reveal
-
-  function drawBatch() {
-    const end = Math.min(index + batchSize, strokes.length);
-
-    for (; index < end; index++) {
-      const line = strokes[index];
-      ctx.beginPath();
-      ctx.moveTo(line.x1 + W / 2, H / 2 - line.y1);
-      ctx.lineTo(line.x2 + W / 2, H / 2 - line.y2);
-      ctx.strokeStyle = line.color;
-      ctx.lineWidth = line.width;
-      ctx.lineCap = "round";
-      ctx.shadowColor = line.color;
-      ctx.shadowBlur = 2.5;
-      ctx.stroke();
-    }
-
-    ctx.shadowBlur = 0;
-
-    if (index < strokes.length) {
-      requestAnimationFrame(drawBatch);
-    }
-  }
-
-  const dpr = Math.max(1, window.devicePixelRatio || 1);
-  canvas.width = W * dpr;
-  canvas.height = H * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  drawBatch();
-}
-
-/* انیمیشن گل - فقط اولین بار که انتخاب شود اجرا می‌شود */
-let flowerStarted = false;
-function initFlower() {
-  if (flowerStarted) return;
-  flowerStarted = true;
-"use strict";
-  const canvas = document.getElementById("flower");
-  const ctx = canvas.getContext("2d", { alpha: false });
-  const SIZE = 800, END = 45;
-  const SOIL = [[34,25,20],[50,36,28],[68,50,37],[88,65,47],[108,82,60],[64,58,52]];
-  const STEM = [[62,38,120],[100,58,165],[140,84,200],[60,160,140]];
-  const LEAF = [[60,150,140],[80,120,175],[130,80,195],[175,105,215]];
-  const PETAL = [
-    [[210,80,225],[170,58,225],[128,50,218],[96,44,205],[78,42,185]],
-    [[255,150,235],[245,92,218],[205,62,218],[150,52,222]],
-    [[255,205,245],[255,135,232],[238,84,216],[195,62,226]],
-    [[255,238,252],[255,185,242],[255,125,228]]
-  ];
-  const KEYS = [
-    [0,0,0,0,0,0,0],[5,.42,.22,0,0,.25,0],[10,.62,.42,0,0,.50,.35],
-    [16,.80,.68,.50,0,.72,.55],[24,1,1,1,0,1,1],[30,1,1,1,0,1,1],
-    [39,.98,.85,.55,1,.92,0],[45,.98,.85,.55,1,.90,0]
-  ];
-  const rng = (() => {
-    let s = 5;
-    return () => {
-      s |= 0; s = s + 0x6D2B79F5 | 0;
-      let z = Math.imul(s ^ s >>> 15, 1 | s);
-      z = z + Math.imul(z ^ z >>> 7, 61 | z) ^ z;
-      return ((z ^ z >>> 14) >>> 0) / 4294967296;
-    };
-  })();
-  const rand = (a,b) => a + rng()*(b-a);
-  const pick = a => a[Math.floor(rng()*a.length)];
-  const clamp = x => Math.max(0,Math.min(1,x));
-  const mix = (a,b,t) => a.map((v,i)=>v+(b[i]-v)*t);
-  const smooth = x => { x=clamp(x); return x*x*(3-2*x); };
-  function state(t) {
-    t=clamp(t/END)*END;
-    let i=0;
-    while(i<KEYS.length-2 && KEYS[i+1][0]<t) i++;
-    const a=KEYS[i], b=KEYS[i+1], u=(t-a[0])/(b[0]-a[0]);
-    return a.slice(1).map((v,j)=>v+(b[j+1]-v)*smooth(u));
-  }
-  function palette(pal) {
-    const f=rand(0,pal.length-1), i=Math.floor(f);
-    return mix(pal[i],pal[Math.min(i+1,pal.length-1)],f-i)
-      .map(v=>Math.round(v*rand(.88,1.12)));
-  }
-  function dot(x,y,color,r=1) {
-    if(x<0||x>=SIZE||y<0||y>=SIZE) return;
-    ctx.fillStyle=`rgb(${color[0]|0},${color[1]|0},${color[2]|0})`;
-    ctx.fillRect(x,y,r,r);
-  }
-  const soil=[];
-  for(let i=0;i<26000;i++){
-    const x=rand(0,SIZE), d=Math.pow(rng(),1.5)*.14*SIZE;
-    const surface=SIZE*.80-.022*SIZE*Math.exp(-Math.pow((x-SIZE/2)/(.2*SIZE),2))
-      -.003*SIZE*Math.sin(x*.045)-.002*SIZE*Math.sin(x*.13+1.3);
-    const depth=d/(.14*SIZE), edge=Math.pow(clamp(Math.min(x,SIZE-x)/(.2*SIZE)),.8);
-    const clump=.5+.5*Math.sin(x*.07+(surface+d)*.05)*Math.sin((surface+d)*.11-x*.03);
-    const bright=Math.pow(1-depth,.8)*edge*(.55+.35*clump+.35*rng());
-    const c=palette(SOIL).map(v=>v*bright);
-    soil.push({x,y:surface+d,c,r:pick([1,1,1.5,2])});
-  }
-  const stemDots=Array.from({length:3600},()=>({
-    s:rng(),lat:rand(-1,1),c:palette(STEM.slice(0,3)),w:palette([[120,88,66],[96,66,52],[140,108,76]]),
-    r:pick([1,1.5,2]),n:rng()
-  }));
-  const leaves=[];
-  const leafDefs=[[.10,1,1,.55,-.8],[.16,-1,.9,.5,-.85],[.40,1,.7,.95,-.7],[.33,-1,.62,.9,-.65]];
-  for(let j=0;j<4;j++) for(let i=0;i<900;i++){
-    const u=rng(), v=rand(-1,1), rib=rng()<.09;
-    leaves.push({j,u,v:rib?rand(-.04,.04):v,c:palette(rib?[[210,180,255],[170,230,220]]:LEAF),
-      w:palette([[130,100,70],[104,76,58],[146,116,84]]),r:pick([1,1.5,2]),n:rng()});
-  }
-  const petals=[];
-  for(let layer=0;layer<4;layer++){
-    const count=[8,6,5,4][layer], per=[1150,950,760,480][layer];
-    for(let k=0;k<count;k++){
-      const angle=2*Math.PI*k/count+[0,.4,.2,.55][layer];
-      for(let i=0;i<per;i++){
-        const u=rng(), v=rand(-1,1);
-        const rim=Math.abs(v)>.86;
-        petals.push({layer,angle:angle+rand(-.1,.1),u,v,
-          c:palette(rim?[[205,165,255],[255,190,250],[170,140,255]]:
-            (rng()<.035?[[235,215,255],[255,225,250]]:
-             (rng()<.02?[[255,214,110],[255,238,170],[255,184,90]]:PETAL[layer]))),
-          w:palette([[150,86,128],[116,64,108],[88,52,88],[126,94,104],[104,72,56]]),
-          r:pick([1,1,1.5,2]),n:rng()});
-      }
-    }
-  }
-  const stamens=Array.from({length:700},()=>({
-    a:rand(0,Math.PI*2), beta:rand(.2,.85), ell:rand(.30,.55), t:1-Math.pow(rng(),1.6),
-    c:palette([[255,240,255],[255,215,235],[255,230,150],[255,190,80]]),
-    w:palette([[140,112,84],[120,96,72]]),r:pick([1,1.5,2])
-  }));
-  const sparks=Array.from({length:450},()=>({a:rand(0,Math.PI*2),rho:rand(0,1),ph:rng(),sp:rand(.6,1.4),c:pick([[255,215,255],[255,150,235]])}));
-  const soilCracks=Array.from({length:520},()=>({x:SIZE/2+rand(-24,24),delay:rand(0,2.5),amp:SIZE*.05*Math.pow(rng(),2.2),c:palette(SOIL),r:pick([1,1.5,2])}));
-
-  function bez(P,s) {
-    const [p0,p1,p2,p3]=P, q=1-s;
-    return [
-      q**3*p0[0]+3*q*q*s*p1[0]+3*q*s*s*p2[0]+s**3*p3[0],
-      q**3*p0[1]+3*q*q*s*p1[1]+3*q*s*s*p2[1]+s**3*p3[1]
-    ];
-  }
-  function render(t) {
-    const [stem,size,bloom,wilt,leaf,glow]=state(t);
-    ctx.fillStyle="#050407"; ctx.fillRect(0,0,SIZE,SIZE);
-    for(const p of soil) dot(p.x,p.y,p.c,p.r);
-
-    const cx=SIZE/2, y0=SIZE*.80, L=SIZE*.38*stem;
-    const sway=.012*SIZE*Math.sin(t*.9)*stem*(1-.6*wilt);
-    const P=[[cx,y0+4],
-      [cx-.06*L*(1-wilt)+.02*L*wilt,y0-.33*L],
-      [cx+.05*L*(1-wilt)+.08*L*wilt+sway*.5,y0-L*(.74+.30*wilt)],
-      [cx+sway+.32*L*wilt,y0-L*(1-.15*wilt)]];
-    const [hx,hy]=P[3];
-
-    if(stem>.01){
-      const n=Math.floor(stemDots.length*stem);
-      for(let i=0;i<n;i++){
-        const p=stemDots[i], [x,y]=bez(P,p.s), [x2,y2]=bez(P,Math.min(1,p.s+.001));
-        const dx=x2-x,dy=y2-y,nn=Math.hypot(dx,dy)+.001;
-        const width=.0085*SIZE*(1-.3*p.s)*(1-.25*wilt);
-        const lat=p.lat*width, w=clamp(wilt*(.75+.5*p.s)*(.7+.5*p.n));
-        dot(x-dy/nn*lat,y+dx/nn*lat,mix(p.c,p.w,w),p.r);
-      }
-    }
-    if(leaf>.02 && stem>.05){
-      for(const p of leaves){
-        const [frac,side,lfac,a0,c]=leafDefs[p.j];
-        const [ax,ay]=bez(P,frac), u=p.u, v=p.v;
-        const LL=.19*SIZE*lfac*leaf*(1-.25*wilt);
-        const start=a0+(1-leaf)*.8-.6*wilt, curve=c-.5*wilt;
-        const am=start+curve*u*.5, al=start+curve*u;
-        const sinc=Math.abs(curve*u*.5)<.001?1:Math.sin(curve*u*.5)/(curve*u*.5);
-        const lat=v*.27*LL*Math.sin(Math.PI*Math.pow(u,.75))**.85;
-        const x=ax+LL*u*side*Math.cos(am)*sinc-lat*Math.sin(al);
-        const y=ay-(LL*u*Math.sin(am)*sinc+lat*side*Math.cos(al));
-        const w=clamp(wilt*(.9+.5*u+.3*p.n)-.1);
-        dot(x,y,mix(p.c,p.w,w),p.r);
-      }
-    }
-    if(stem>.01 && size>.05){
-      const phi=wilt*2.75+.035*Math.sin(t*.9+1)*(1-wilt);
-      const tau=.20+.36*bloom-.40*wilt;
-      const cp=Math.cos(phi),sp=Math.sin(phi),ct=Math.cos(tau),st=Math.sin(tau);
-      const Ls=SIZE*.235*size;
-      const project=(xl,yl,zl)=>{
-        const yp=yl*ct-zl*st, zp=yl*st+zl*ct;
-        return [hx+xl*cp+yp*sp,hy+xl*sp-yp*cp,zp];
-      };
-      const visible=Math.floor(petals.length*clamp(size*size*1.15));
-      for(let i=0;i<visible;i++){
-        const p=petals[i], u=p.u,v=p.v;
-        const ac=[.60,.48,.36,.22][p.layer], ao=[1,.68,.46,.32][p.layer];
-        const kc=[-1.2,-1.05,-.85,-.5][p.layer], ko=[.45,.15,-.05,-.1][p.layer];
-        const wc=[.20,.19,.17,.14][p.layer], wo=[.34,.31,.27,.22][p.layer];
-        const A=ac+(ao-ac)*bloom, K=kc+(ko-kc)*bloom;
-        const angle=A+K*u*.5, sinc=Math.abs(K*u*.5)<.001?1:Math.sin(K*u*.5)/(K*u*.5);
-        const rr=Ls*u*Math.sin(angle)*sinc+.025*Ls;
-        const hh=Ls*u*Math.cos(angle)*sinc;
-        const lat=v*(wc+(wo-wc)*bloom)*Ls*Math.sin(Math.PI*Math.pow(u,.75))**.85;
-        const localX=Math.cos(p.angle)*rr-Math.sin(p.angle)*lat;
-        const localZ=Math.sin(p.angle)*rr+Math.cos(p.angle)*lat;
-        const [x,y,z]=project(localX,hh,localZ);
-        const w=clamp(wilt*(1+.7*u+.4*p.n)-.2);
-        dot(x,y,mix(p.c,p.w,w),p.r);
-      }
-      const stamenStrength=smooth((bloom-.30)/.55);
-      if(stamenStrength>.02){
-        for(const p of stamens){
-          const ell=Ls*stamenStrength*p.ell, beta=p.beta*(.6+.4*bloom)+wilt*.3;
-          const rr=ell*p.t*Math.sin(beta)+.02*Ls;
-          const yy=.05*Ls+ell*p.t*Math.cos(beta);
-          const [x,y]=project(Math.cos(p.a)*rr,yy,Math.sin(p.a)*rr);
-          dot(x,y,mix(p.c,p.w,wilt),p.r);
-        }
-      }
-      if(glow>.02){
-        const ccx=hx+Math.sin(phi)*.5*Ls, ccy=hy-Math.cos(phi)*.5*Ls, Rs=Ls*1.25;
-        // Soft purple halo and several delicate orbit rings.
-        for(let i=0;i<1800*glow;i++){
-          const a=rand(0,Math.PI*2), rr=Math.abs(rand(-.55,.55))*Ls*1.1;
-          const b=Math.pow(1-rr/(Ls*1.1),1.5)*.55*glow;
-          dot(ccx+Math.cos(a)*rr,ccy+Math.sin(a)*rr,[150*b,70*b,240*b],1);
-        }
-        for(let ring=0;ring<7;ring++){
-          const count=ring===0?700:170, radius=ring===0?1:.5;
-          const phase=2*Math.PI*ring/6+t*.15;
-          for(let i=0;i<count*glow;i++){
-            const a=rand(0,Math.PI*2)+t*.05;
-            const rr=Rs*(ring===0?1:radius);
-            const pulse=.4+.6*glow;
-            dot(ccx+Rs*(ring===0?Math.cos(a):.5*Math.cos(phase)+radius*Math.cos(a)),
-                ccy+Rs*(ring===0?Math.sin(a):.5*Math.sin(phase)+radius*Math.sin(a)),
-                [210*pulse,145*pulse,255*pulse],1);
-          }
-        }
-        for(let i=0;i<6;i++){
-          const a=2*Math.PI*i/6+t*.15;
-          dot(ccx+Rs*Math.cos(a),ccy+Rs*Math.sin(a),[255*glow,215*glow,255*glow],3);
-        }
-        for(const p of sparks){
-          const life=(t*.10*p.sp+p.ph)%1;
-          const rr=(.25+1.15*p.rho)*Ls*(.6+.6*life);
-          const b=Math.pow(Math.max(0,Math.sin(Math.PI*life)),.8)*glow;
-          dot(ccx+Math.cos(p.a)*rr,ccy+Math.sin(p.a)*rr-life*.25*Ls,p.c.map(v=>v*b),pick([1,1,2]));
-        }
-      }
-      if(wilt>.02){
-        for(let i=0;i<260;i++){
-          const f=clamp((wilt*1.05-rng()*.7)/.35);
-          if(f<=0) continue;
-          const sx=hx+rand(-1,1)*.18*Ls, sy=hy+rand(0,.5)*Ls;
-          const x=sx+(cx+rand(-.12*SIZE,.12*SIZE)-sx)*f;
-          const y=sy+(SIZE*.8-sy)*f*f;
-          dot(x,y,palette([[150,86,128],[116,64,108],[88,52,88]]),pick([1,1.5,2]));
-        }
-      }
-    }
-    for(const p of soilCracks){
-      const e=clamp((t-p.delay)/3);
-      const y=SIZE*.8-p.amp*Math.sin(Math.PI*e);
-      dot(p.x,y,p.c,p.r);
-    }
-  }
-
-  let clock=0,last=performance.now(),paused=false;
-  function frame(now){
-    if(!paused) clock+=(now-last)/1000;
-    last=now;
-    render(Math.min(clock,END));
-    if(clock<END) requestAnimationFrame(frame);
-    else render(END);
-  }
-  window.addEventListener("keydown",e=>{
-    if(e.code==="Space"){e.preventDefault();paused=!paused;last=performance.now();if(!paused)requestAnimationFrame(frame);}
-    if(e.key.toLowerCase()==="r"){clock=0;last=performance.now();if(paused)paused=false;requestAnimationFrame(frame);}
-  });
-  const dpr=Math.max(1,window.devicePixelRatio||1);
-  canvas.width=SIZE*dpr;canvas.height=SIZE*dpr;
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  requestAnimationFrame(frame);
-}
-
-/* منوی انتخاب و جابه‌جایی بین سه انیمیشن */
-const menuToggle = document.getElementById("menuToggle");
-const projectMenu = document.getElementById("projectMenu");
-const projectLinks = document.querySelectorAll(".projectLink");
-
-menuToggle.addEventListener("click", () => {
-  const opening = projectMenu.hidden;
-  projectMenu.hidden = !opening;
-  menuToggle.setAttribute("aria-expanded", String(opening));
-});
-
-function showScene(name) {
-  document.querySelectorAll(".scene").forEach(scene => {
-    scene.classList.toggle("active", scene.id === "view-" + name);
-  });
-  projectLinks.forEach(link => {
-    link.classList.toggle("selected", link.dataset.view === name);
-  });
-  projectMenu.hidden = true;
-  menuToggle.setAttribute("aria-expanded", "false");
-
-  if (name === "butterfly") initButterfly();
-  if (name === "flower") initFlower();
-}
-projectLinks.forEach(link => {
-  link.addEventListener("click", () => showScene(link.dataset.view));
-});
-
-/* موسیقی واحد برای تمام صفحه؛ با تعویض انیمیشن قطع یا از نو شروع نمی‌شود */
-const siteMusic = document.getElementById("siteMusic");
-siteMusic.volume = 0.7;
-
-function tryStartMusic() {
-  const result = siteMusic.play();
-  if (result && typeof result.catch === "function") {
-    result.catch(() => {
-      // مرورگر ممکن است تا اولین لمس/تعامل کاربر اجازه پخش صدا ندهد.
-    });
-  }
-}
-tryStartMusic();
-
-let musicRetryUsed = false;
-function retryMusicAfterInteraction() {
-  if (musicRetryUsed) return;
-  musicRetryUsed = true;
-  tryStartMusic();
-  window.removeEventListener("pointerdown", retryMusicAfterInteraction);
-  window.removeEventListener("keydown", retryMusicAfterInteraction);
-}
-window.addEventListener("pointerdown", retryMusicAfterInteraction, { passive: true });
-window.addEventListener("keydown", retryMusicAfterInteraction);
 </script>
+
+<audio id="loveMusic" src="love.mp3" loop preload="auto"></audio>
+
+<div id="startScreen">
+  <button id="startButton" type="button">𝐋𝐞𝐭'𝐬 𝐠𝐨</button>
+  <p>𝐀𝐦𝐢𝐫𝐀𝐥𝐢 𝐳𝐚𝐫𝐞</p>
+</div>
+
+<style>
+  #startScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px;
+    background: rgba(6, 2, 8, 0.97);
+    color: #ffdce5;
+    font-family: Arial, sans-serif;
+    text-align: center;
+  }
+  #startButton {
+    padding: 16px 28px;
+    border: 1px solid #ff5475;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #c0003b, #76001f);
+    color: #fff;
+    font: bold 17px Arial, sans-serif;
+    cursor: pointer;
+    box-shadow: 0 0 28px rgba(255, 35, 85, 0.35);
+  }
+  #startButton:active { transform: scale(.97); }
+  #startScreen p {
+    margin: 0;
+    color: #c9aab4;
+    font-size: 13px;
+  }
+</style>
+
+<script>
+  const startButton = document.getElementById("startButton");
+  const startScreen = document.getElementById("startScreen");
+  const loveMusic = document.getElementById("loveMusic");
+
+  startButton.addEventListener("click", async () => {
+    try {
+      loveMusic.volume = 0.7;
+      await loveMusic.play();
+      startScreen.remove();
+    } catch (error) {
+      startButton.textContent = "پخش دوباره موسیقی ❤️";
+    }
+  });
+</script>
+
 </body>
 </html>
