@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>AmirAli Zare</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #080c14;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: system-ui, sans-serif;
+  touch-action: manipulation;
+}
+
+/* صفحه ورود */
+@keyframes btnShake {
+  0%,100% { transform: translate(0,0); }
+  25% { transform: translate(-2px,1px); }
+  50% { transform: translate(2px,-1px); }
+  75% { transform: translate(-1px,-2px); }
+}
+
+#welcomeOverlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #080c14;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  cursor: pointer;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+#welcomeOverlay.fade-out {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.welcome-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  padding: 35px;
+  border-radius: 22px;
+  background: rgba(15,23,42,.4);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1.5px solid rgba(56,189,248,.4);
+  box-shadow: 0 0 35px rgba(56,189,248,.2);
+}
+
+.welcome-name {
+  color: #38bdf8;
+  font-size: 24px;
+  font-weight: 900;
+  text-shadow: 0 0 15px rgba(56,189,248,.8);
+  letter-spacing: 2px;
+}
+
+.enter-btn {
+  padding: 15px 35px;
+  background: rgba(56,189,248,.15);
+  border: 2px solid rgba(56,189,248,.7);
+  color: #38bdf8;
+  font-size: 17px;
+  font-weight: 800;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(56,189,248,.4),
+              inset 0 0 15px rgba(56,189,248,.2);
+  animation: btnShake .8s infinite ease-in-out;
+}
+
+/* ساختار اصلی */
+.container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 20px 75px;
+}
+
+/* هدر */
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 320px;
+  padding: 0 10px;
+}
+
+.social-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: rgba(56,189,248,.08);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(56,189,248,.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #38bdf8;
+  text-decoration: none;
+  box-shadow: 0 0 15px rgba(56,189,248,.25);
+  transition: .3s;
+}
+
+.social-icon:hover {
+  background: rgba(56,189,248,.2);
+  transform: scale(1.08);
+}
+
+.social-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.header-center-text {
+  color: #38bdf8;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 0 12px rgba(56,189,248,.7);
+}
+
+/* قسمت مرکزی */
+.top-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  flex: 1;
+  justify-content: center;
+}
+
+.location-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: rgba(15,23,42,.5);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(56,189,248,.4);
+  border-radius: 20px;
+  color: #38bdf8;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 0 15px rgba(56,189,248,.2);
+}
+
+.location-badge svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.profile-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 3px solid #38bdf8;
+  box-shadow: 0 0 20px rgba(56,189,248,.5);
+  background-color: #0f172a;
+  background-image: url('profile.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.profile-title {
+  color: #38bdf8;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(56,189,248,.6);
+}
+
+/* انیمیشن حروف */
+.wave-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wave-text {
+  display: flex;
+  gap: 12px;
+}
+
+.letter {
+  font-size: 75px;
+  font-weight: 900;
+  color: #38bdf8;
+  text-shadow: 0 0 25px rgba(56,189,248,.8),
+               0 0 50px rgba(56,189,248,.4);
+  display: inline-block;
+  will-change: transform;
+}
+
+/* سه لینک سایت */
+.site-links {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: -10px;
+}
+
+.site-box {
+  flex: 1;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #38bdf8;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: rgba(56,189,248,.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(56,189,248,.45);
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(56,189,248,.2),
+              inset 0 0 12px rgba(56,189,248,.08);
+  transition: all .3s ease;
+}
+
+.site-box:hover {
+  background: rgba(56,189,248,.22);
+  color: white;
+  box-shadow: 0 0 20px rgba(56,189,248,.6);
+  transform: translateY(-4px);
+}
+
+.site-box:active {
+  transform: scale(.95);
+}
+
+/* پلیر موزیک */
+.music-player {
+  width: 100%;
+  max-width: 340px;
+  background: rgba(15,23,42,.6);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(56,189,248,.4);
+  border-radius: 16px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 0 20px rgba(56,189,248,.2),
+              inset 0 0 10px rgba(56,189,248,.1);
+}
+
+.player-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.control-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(56,189,248,.15);
+  border: 1px solid rgba(56,189,248,.5);
+  color: #38bdf8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(56,189,248,.3);
+  transition: .2s;
+  flex-shrink: 0;
+}
+
+.control-btn:hover {
+  background: rgba(56,189,248,.3);
+  transform: scale(1.05);
+}
+
+.control-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.track-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.track-details {
+  display: flex;
+  justify-content: space-between;
+  color: #38bdf8;
+  font-size: 11px;
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(56,189,248,.5);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 5px;
+  background: rgba(56,189,248,.2);
+  border-radius: 5px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+  transition: width .1s linear;
+}
+
+@media(max-height:650px) {
+  .container {
+    padding-top: 15px;
+    padding-bottom: 20px;
+  }
+
+  .top-section {
+    gap: 12px;
+  }
+
+  .profile-avatar {
+    width: 85px;
+    height: 85px;
+  }
+
+  .letter {
+    font-size: 55px;
+  }
+
+  .site-box {
+    height: 42px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- صفحه ورود -->
+<div id="welcomeOverlay">
+  <div class="welcome-card">
+    <div class="welcome-name">𝐀𝐦𝐢𝐫𝐀𝐥𝐢 𝐙𝐚𝐫𝐞</div>
+    <button class="enter-btn" onclick="startSite(event)">
+      𝐖𝐞𝐥𝐜𝐨𝐦𝐞 𝐭𝐨 𝐭𝐡𝐞 𝐬𝐢𝐭𝐞
+    </button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- هدر -->
+  <div class="header-section">
+
+    <a href="https://t.me/Amirali_Zare"
+       target="_blank" rel="noopener noreferrer"
+       class="social-icon" title="Telegram">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+      </svg>
+    </a>
+
+    <div class="header-center-text">𝐈 𝐰𝐢𝐥𝐥 𝐬𝐮𝐜𝐜𝐞𝐞𝐝</div>
+
+    <a href="https://www.instagram.com/amira_lizare7?vrfl=MXBncXI1cjhteGE4OQ=="
+       target="_blank" rel="noopener noreferrer"
+       class="social-icon" title="Instagram">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162z"/>
+      </svg>
+    </a>
+
+  </div>
+
+  <!-- بخش مرکزی -->
+  <div class="top-section">
+
+    <div class="location-badge">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+      </svg>
+      <span>Tabriz</span>
+    </div>
+
+    <div class="profile-container">
+      <div class="profile-avatar"></div>
+      <div class="profile-title">[𝐏𝐫𝐨𝐠𝐫𝐚𝐦𝐦𝐞𝐫]</div>
+    </div>
+
+    <div class="wave-container">
+      <div class="wave-text">
+        <span class="letter">R</span>
+        <span class="letter">I</span>
+        <span class="letter">M</span>
+        <span class="letter">A</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- سه سایت -->
+  <div class="site-links">
+
+    <a href="https://example.com"
+       target="_blank" rel="noopener noreferrer"
+       class="site-box">SITE 1</a>
+
+    <a href="https://example.com"
+       target="_blank" rel="noopener noreferrer"
+       class="site-box">SITE 2</a>
+
+    <a href="https://example.com"
+       target="_blank" rel="noopener noreferrer"
+       class="site-box">SITE 3</a>
+
+  </div>
+
+  <!-- موزیک پلیر -->
+  <div class="music-player">
+
+    <div class="player-controls">
+
+      <button class="control-btn" id="playBtn"
+              onclick="togglePlay()" aria-label="Play or pause">
+        <svg id="playIcon" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+      </button>
+
+      <button class="control-btn" onclick="nextTrack()"
+              title="Next Track" aria-label="Next track">
+        <svg viewBox="0 0 24 24">
+          <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+        </svg>
+      </button>
+
+    </div>
+
+    <div class="track-info">
+      <div class="track-details">
+        <span id="trackTitle">Music 1</span>
+        <span id="timeDisplay">0:00 / 0:00</span>
+      </div>
+
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<audio id="audioPlayer" preload="auto"></audio>
+
+<script>
+
+/* انیمیشن حروف */
+const letters = document.querySelectorAll('.letter');
+let time = 0;
+
+function animate() {
+  time += 0.04;
+
+  letters.forEach((letter,index) => {
+    const offset = Math.sin(time + index * 0.8) * 20;
+    const rotate = Math.cos(time + index * 0.8) * 8;
+
+    letter.style.transform =
+      `translateY(${offset}px) rotate(${rotate}deg)`;
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+/* لیست آهنگ ها */
+const playlist = [
+  { name: "Music 1", src: "music1.mp3" },
+  { name: "Music 2", src: "music2.mp3" },
+  { name: "Music 3", src: "music3.mp3" }
+];
+
+let currentTrackIndex = 0;
+let siteStarted = false;
+
+const audio = document.getElementById('audioPlayer');
+const playIcon = document.getElementById('playIcon');
+const progressFill = document.getElementById('progressFill');
+const timeDisplay = document.getElementById('timeDisplay');
+const progressBar = document.getElementById('progressBar');
+const trackTitle = document.getElementById('trackTitle');
+const welcomeOverlay = document.getElementById('welcomeOverlay');
+
+/* آیکون های پخش و توقف */
+function setPlayIcon(playing) {
+  if (playing) {
+    playIcon.innerHTML =
+      '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+  } else {
+    playIcon.innerHTML =
+      '<path d="M8 5v14l11-7z"/>';
+  }
+}
+
+/* بارگذاری آهنگ */
+function loadTrack(index) {
+  currentTrackIndex = index;
+
+  audio.src = playlist[index].src;
+  trackTitle.textContent = playlist[index].name;
+
+  progressFill.style.width = "0%";
+  timeDisplay.textContent = "0:00 / 0:00";
+
+  audio.load();
+}
+
+/* ورود به سایت - اصلاح شده */
+function startSite(event) {
+  if (event) event.stopPropagation();
+
+  if (siteStarted) return;
+
+  siteStarted = true;
+
+  welcomeOverlay.classList.add('fade-out');
+
+  setTimeout(() => {
+    welcomeOverlay.style.display = 'none';
+  }, 1500);
+
+  audio.play()
+    .then(() => {
+      setPlayIcon(true);
+    })
+    .catch(() => {
+      setPlayIcon(false);
+    });
+}
+
+/* پخش و توقف */
+function togglePlay() {
+  if (audio.paused) {
+    audio.play()
+      .then(() => setPlayIcon(true))
+      .catch(() => setPlayIcon(false));
+  } else {
+    audio.pause();
+    setPlayIcon(false);
+  }
+}
+
+/* آهنگ بعدی */
+function nextTrack() {
+  currentTrackIndex =
+    (currentTrackIndex + 1) % playlist.length;
+
+  loadTrack(currentTrackIndex);
+
+  audio.play()
+    .then(() => setPlayIcon(true))
+    .catch(() => setPlayIcon(false));
+}
+
+/* پایان آهنگ */
+audio.addEventListener('ended', () => {
+  nextTrack();
+});
+
+/* وضعیت پخش */
+audio.addEventListener('play', () => setPlayIcon(true));
+audio.addEventListener('pause', () => setPlayIcon(false));
+
+/* زمان آهنگ */
+audio.addEventListener('timeupdate', () => {
+  if (audio.duration && Number.isFinite(audio.duration)) {
+    const percent =
+      (audio.currentTime / audio.duration) * 100;
+
+    progressFill.style.width = percent + '%';
+
+    timeDisplay.textContent =
+      formatTime(audio.currentTime) +
+      ' / ' +
+      formatTime(audio.duration);
+  }
+});
+
+audio.addEventListener('loadedmetadata', () => {
+  if (Number.isFinite(audio.duration)) {
+    timeDisplay.textContent =
+      '0:00 / ' + formatTime(audio.duration);
+  }
+});
+
+/* نوار پیشرفت - سازگار با لمس و ماوس */
+function seekAudio(event) {
+  if (!audio.duration || !Number.isFinite(audio.duration)) return;
+
+  const rect = progressBar.getBoundingClientRect();
+
+  let position = (event.clientX - rect.left) / rect.width;
+
+  if (getComputedStyle(document.body).direction === 'rtl') {
+    position = 1 - position;
+  }
+
+  position = Math.max(0, Math.min(1, position));
+
+  audio.currentTime = position * audio.duration;
+}
+
+progressBar.addEventListener('click', seekAudio);
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return '0:00';
+
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+
+  return mins + ':' + (secs < 10 ? '0' : '') + secs;
+}
+
+/* بارگذاری اولیه */
+loadTrack(0);
+
+</script>
+
+</body>
+</html>
