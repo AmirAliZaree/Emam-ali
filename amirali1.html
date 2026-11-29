@@ -1,0 +1,1044 @@
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pointillism Flower</title>
+
+<style>
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050407;
+}
+
+body {
+  display: grid;
+  place-items: center;
+}
+
+canvas {
+  display: block;
+  width: min(100vw, 100vh);
+  height: min(100vw, 100vh);
+}
+
+/* ENTRY SCREEN */
+
+#entry-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(circle at 50% 45%,
+      #35105e 0%,
+      #170b2b 42%,
+      #050309 100%);
+
+  transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+#entry-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.entry-button {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  border-radius: 42px;
+
+  border: 1px solid rgba(205,155,255,.65);
+
+  background: linear-gradient(
+    145deg,
+    rgba(175,90,255,.27),
+    rgba(55,15,95,.48)
+  );
+
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+
+  box-shadow:
+    0 0 30px rgba(155,55,255,.45),
+    0 0 75px rgba(130,30,255,.18),
+    inset 0 0 30px rgba(210,160,255,.17);
+
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  cursor: pointer;
+
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 2px;
+
+  transition: .4s ease;
+  animation: purpleGlow 3s infinite ease-in-out;
+}
+
+.entry-button::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 35px;
+  border: 1px solid rgba(220,180,255,.18);
+  pointer-events: none;
+}
+
+.entry-button:hover {
+  transform: scale(1.08);
+  box-shadow:
+    0 0 50px rgba(175,70,255,.75),
+    0 0 100px rgba(130,30,255,.3),
+    inset 0 0 35px rgba(200,150,255,.25);
+}
+
+.entry-button:active {
+  transform: scale(.95);
+}
+
+.entry-icon {
+  font-size: 46px;
+  line-height: 1;
+  color: #e2c1ff;
+
+  text-shadow:
+    0 0 10px #b65aff,
+    0 0 25px #9933ff,
+    0 0 45px #7900ff;
+}
+
+@keyframes purpleGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 25px rgba(145,50,255,.35),
+      inset 0 0 20px rgba(180,100,255,.12);
+  }
+
+  50% {
+    box-shadow:
+      0 0 50px rgba(175,70,255,.7),
+      0 0 90px rgba(130,30,255,.2),
+      inset 0 0 30px rgba(190,120,255,.22);
+  }
+}
+
+
+/* GLASS BUTTON */
+
+.entry-button {
+  position: relative;
+
+  width: 160px;
+  height: 160px;
+
+  border-radius: 42px;
+  border: 1px solid rgba(130,205,255,.65);
+
+  background: linear-gradient(
+    145deg,
+    rgba(105,185,255,.25),
+    rgba(15,35,75,.42)
+  );
+
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+
+  box-shadow:
+    0 0 30px rgba(30,140,255,.35),
+    0 0 75px rgba(20,100,220,.12),
+    inset 0 0 30px rgba(140,210,255,.16);
+
+  color: #ffffff;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  cursor: pointer;
+
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 2px;
+
+  transition: transform .4s ease, box-shadow .4s ease;
+
+  animation: entryGlow 3s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.entry-button::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 35px;
+  border: 1px solid rgba(160,215,255,.16);
+  pointer-events: none;
+}
+
+.entry-button:hover {
+  transform: scale(1.07);
+
+  box-shadow:
+    0 0 45px rgba(35,145,255,.65),
+    0 0 100px rgba(30,120,255,.2),
+    inset 0 0 35px rgba(120,190,255,.24);
+}
+
+.entry-button:active {
+  transform: scale(.95);
+}
+
+.entry-button:disabled {
+  cursor: default;
+}
+
+.entry-icon {
+  font-size: 46px;
+  line-height: 1;
+
+  color: #b9e2ff;
+
+  text-shadow:
+    0 0 10px #55aaff,
+    0 0 25px #258cff,
+    0 0 45px #1678ff;
+}
+
+@keyframes entryGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 25px rgba(30,130,255,.3),
+      inset 0 0 20px rgba(100,180,255,.12);
+  }
+
+  50% {
+    box-shadow:
+      0 0 48px rgba(35,145,255,.65),
+      0 0 90px rgba(30,120,255,.18),
+      inset 0 0 30px rgba(100,180,255,.22);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ENTRY SCREEN -->
+
+<div id="entry-screen">
+  <button class="entry-button" id="enterBtn" type="button">
+    <span class="entry-icon">⟡</span>
+    <span>ورود</span>
+  </button>
+</div>
+
+<!-- BACKGROUND MUSIC -->
+
+<audio id="backgroundMusic" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- FLOWER CANVAS -->
+
+<canvas id="flower" width="800" height="800"></canvas>
+
+<script>
+(() => {
+"use strict";
+
+const canvas = document.getElementById("flower");
+const ctx = canvas.getContext("2d", { alpha: false });
+
+const SIZE = 800, END = 45;
+
+const SOIL = [
+ [34,25,20],[50,36,28],[68,50,37],
+ [88,65,47],[108,82,60],[64,58,52]
+];
+
+const STEM = [
+ [62,38,120],[100,58,165],
+ [140,84,200],[60,160,140]
+];
+
+const LEAF = [
+ [60,150,140],[80,120,175],
+ [130,80,195],[175,105,215]
+];
+
+const PETAL = [
+ [
+  [210,80,225],[170,58,225],[128,50,218],
+  [96,44,205],[78,42,185]
+ ],
+ [
+  [255,150,235],[245,92,218],
+  [205,62,218],[150,52,222]
+ ],
+ [
+  [255,205,245],[255,135,232],
+  [238,84,216],[195,62,226]
+ ],
+ [
+  [255,238,252],[255,185,242],[255,125,228]
+ ]
+];
+
+const KEYS = [
+ [0,0,0,0,0,0,0],
+ [5,.42,.22,0,0,.25,0],
+ [10,.62,.42,0,0,.50,.35],
+ [16,.80,.68,.50,0,.72,.55],
+ [24,1,1,1,0,1,1],
+ [30,1,1,1,0,1,1],
+ [39,.98,.85,.55,1,.92,0],
+ [45,.98,.85,.55,1,.90,0]
+];
+
+const rng = (() => {
+ let s = 5;
+
+ return () => {
+  s |= 0;
+  s = s + 0x6D2B79F5 | 0;
+
+  let z = Math.imul(s ^ s >>> 15, 1 | s);
+
+  z = z + Math.imul(z ^ z >>> 7, 61 | z) ^ z;
+
+  return ((z ^ z >>> 14) >>> 0) / 4294967296;
+ };
+})();
+
+const rand = (a,b) => a + rng()*(b-a);
+
+const pick = a => a[Math.floor(rng()*a.length)];
+
+const clamp = x => Math.max(0,Math.min(1,x));
+
+const mix = (a,b,t) =>
+ a.map((v,i)=>v+(b[i]-v)*t);
+
+const smooth = x => {
+ x=clamp(x);
+ return x*x*(3-2*x);
+};
+
+function state(t) {
+ t=clamp(t/END)*END;
+
+ let i=0;
+
+ while(i<KEYS.length-2 && KEYS[i+1][0]<t) i++;
+
+ const a=KEYS[i], b=KEYS[i+1];
+
+ const u=(t-a[0])/(b[0]-a[0]);
+
+ return a.slice(1).map((v,j)=>
+  v+(b[j+1]-v)*smooth(u)
+ );
+}
+
+function palette(pal) {
+ const f=rand(0,pal.length-1);
+ const i=Math.floor(f);
+
+ return mix(
+  pal[i],
+  pal[Math.min(i+1,pal.length-1)],
+  f-i
+ ).map(v=>Math.round(v*rand(.88,1.12)));
+}
+
+function dot(x,y,color,r=1) {
+ if(x<0||x>=SIZE||y<0||y>=SIZE) return;
+
+ ctx.fillStyle=`rgb(${color[0]|0},${color[1]|0},${color[2]|0})`;
+
+ ctx.fillRect(x,y,r,r);
+}
+
+/* SOIL */
+
+const soil=[];
+
+for(let i=0;i<26000;i++){
+ const x=rand(0,SIZE);
+
+ const d=Math.pow(rng(),1.5)*.14*SIZE;
+
+ const surface=SIZE*.80
+  -.022*SIZE*Math.exp(-Math.pow((x-SIZE/2)/(.2*SIZE),2))
+  -.003*SIZE*Math.sin(x*.045)
+  -.002*SIZE*Math.sin(x*.13+1.3);
+
+ const depth=d/(.14*SIZE);
+
+ const edge=Math.pow(
+  clamp(Math.min(x,SIZE-x)/(.2*SIZE)),.8
+ );
+
+ const clump=.5+.5*Math.sin(x*.07+(surface+d)*.05)
+  *Math.sin((surface+d)*.11-x*.03);
+
+ const bright=Math.pow(1-depth,.8)*edge*
+  (.55+.35*clump+.35*rng());
+
+ const c=palette(SOIL).map(v=>v*bright);
+
+ soil.push({
+  x,
+  y:surface+d,
+  c,
+  r:pick([1,1,1.5,2])
+ });
+}
+
+/* STEM DOTS */
+
+const stemDots=Array.from({length:3600},()=>({
+ s:rng(),
+ lat:rand(-1,1),
+ c:palette(STEM.slice(0,3)),
+ w:palette([
+  [120,88,66],[96,66,52],[140,108,76]
+ ]),
+ r:pick([1,1.5,2]),
+ n:rng()
+}));
+
+/* LEAVES */
+
+const leaves=[];
+
+const leafDefs=[
+ [.10,1,1,.55,-.8],
+ [.16,-1,.9,.5,-.85],
+ [.40,1,.7,.95,-.7],
+ [.33,-1,.62,.9,-.65]
+];
+
+for(let j=0;j<4;j++){
+ for(let i=0;i<900;i++){
+  const u=rng(),v=rand(-1,1);
+
+  const rib=rng()<.09;
+
+  leaves.push({
+   j,
+   u,
+   v:rib?rand(-.04,.04):v,
+
+   c:palette(
+    rib
+     ? [[210,180,255],[170,230,220]]
+     : LEAF
+   ),
+
+   w:palette([
+    [130,100,70],[104,76,58],[146,116,84]
+   ]),
+
+   r:pick([1,1.5,2]),
+   n:rng()
+  });
+ }
+}
+
+/* PETALS */
+
+const petals=[];
+
+for(let layer=0;layer<4;layer++){
+
+ const count=[8,6,5,4][layer];
+
+ const per=[1150,950,760,480][layer];
+
+ for(let k=0;k<count;k++){
+
+  const angle=2*Math.PI*k/count+
+   [0,.4,.2,.55][layer];
+
+  for(let i=0;i<per;i++){
+
+   const u=rng(),v=rand(-1,1);
+
+   const rim=Math.abs(v)>.86;
+
+   petals.push({
+    layer,
+
+    angle:angle+rand(-.1,.1),
+
+    u,
+    v,
+
+    c:palette(
+     rim
+      ? [[205,165,255],[255,190,250],[170,140,255]]
+      : (
+       rng()<.035
+        ? [[235,215,255],[255,225,250]]
+        : (
+         rng()<.02
+          ? [[255,214,110],[255,238,170],[255,184,90]]
+          : PETAL[layer]
+        )
+      )
+    ),
+
+    w:palette([
+     [150,86,128],
+     [116,64,108],
+     [88,52,88],
+     [126,94,104],
+     [104,72,56]
+    ]),
+
+    r:pick([1,1,1.5,2]),
+
+    n:rng()
+   });
+  }
+ }
+}
+
+/* STAMENS */
+
+const stamens=Array.from({length:700},()=>({
+ a:rand(0,Math.PI*2),
+
+ beta:rand(.2,.85),
+
+ ell:rand(.30,.55),
+
+ t:1-Math.pow(rng(),1.6),
+
+ c:palette([
+  [255,240,255],
+  [255,215,235],
+  [255,230,150],
+  [255,190,80]
+ ]),
+
+ w:palette([
+  [140,112,84],
+  [120,96,72]
+ ]),
+
+ r:pick([1,1.5,2])
+}));
+
+/* SPARKS */
+
+const sparks=Array.from({length:450},()=>({
+ a:rand(0,Math.PI*2),
+ rho:rand(0,1),
+ ph:rng(),
+ sp:rand(.6,1.4),
+ c:pick([
+  [255,215,255],
+  [255,150,235]
+ ])
+}));
+
+/* SOIL CRACKS */
+
+const soilCracks=Array.from({length:520},()=>({
+ x:SIZE/2+rand(-24,24),
+ delay:rand(0,2.5),
+ amp:SIZE*.05*Math.pow(rng(),2.2),
+ c:palette(SOIL),
+ r:pick([1,1.5,2])
+}));
+
+/* BEZIER */
+
+function bez(P,s) {
+ const [p0,p1,p2,p3]=P;
+
+ const q=1-s;
+
+ return [
+  q**3*p0[0]+3*q*q*s*p1[0]+3*q*s*s*p2[0]+s**3*p3[0],
+
+  q**3*p0[1]+3*q*q*s*p1[1]+3*q*s*s*p2[1]+s**3*p3[1]
+ ];
+}
+
+/* FLOWER RENDER */
+
+function render(t) {
+
+ const [stem,size,bloom,wilt,leaf,glow]=state(t);
+
+ ctx.fillStyle="#050407";
+
+ ctx.fillRect(0,0,SIZE,SIZE);
+
+ for(const p of soil){
+  dot(p.x,p.y,p.c,p.r);
+ }
+
+ const cx=SIZE/2;
+ const y0=SIZE*.80;
+
+ const L=SIZE*.38*stem;
+
+ const sway=.012*SIZE*Math.sin(t*.9)*stem*(1-.6*wilt);
+
+ const P=[
+  [cx,y0+4],
+
+  [cx-.06*L*(1-wilt)+.02*L*wilt,y0-.33*L],
+
+  [cx+.05*L*(1-wilt)+.08*L*wilt+sway*.5,
+   y0-L*(.74+.30*wilt)],
+
+  [cx+sway+.32*L*wilt,
+   y0-L*(1-.15*wilt)]
+ ];
+
+ const [hx,hy]=P[3];
+
+ /* STEM */
+
+ if(stem>.01){
+
+  const n=Math.floor(stemDots.length*stem);
+
+  for(let i=0;i<n;i++){
+
+   const p=stemDots[i];
+
+   const [x,y]=bez(P,p.s);
+
+   const [x2,y2]=bez(P,Math.min(1,p.s+.001));
+
+   const dx=x2-x;
+   const dy=y2-y;
+
+   const nn=Math.hypot(dx,dy)+.001;
+
+   const width=.0085*SIZE*
+    (1-.3*p.s)*(1-.25*wilt);
+
+   const lat=p.lat*width;
+
+   const w=clamp(
+    wilt*(.75+.5*p.s)*(.7+.5*p.n)
+   );
+
+   dot(
+    x-dy/nn*lat,
+    y+dx/nn*lat,
+    mix(p.c,p.w,w),
+    p.r
+   );
+  }
+ }
+
+ /* LEAVES */
+
+ if(leaf>.02 && stem>.05){
+
+  for(const p of leaves){
+
+   const [frac,side,lfac,a0,c]=leafDefs[p.j];
+
+   const [ax,ay]=bez(P,frac);
+
+   const u=p.u;
+   const v=p.v;
+
+   const LL=.19*SIZE*lfac*leaf*(1-.25*wilt);
+
+   const start=a0+(1-leaf)*.8-.6*wilt;
+
+   const curve=c-.5*wilt;
+
+   const am=start+curve*u*.5;
+
+   const al=start+curve*u;
+
+   const sinc=Math.abs(curve*u*.5)<.001
+    ?1
+    :Math.sin(curve*u*.5)/(curve*u*.5);
+
+   const lat=v*.27*LL*
+    Math.sin(Math.PI*Math.pow(u,.75))**.85;
+
+   const x=ax+
+    LL*u*side*Math.cos(am)*sinc-
+    lat*Math.sin(al);
+
+   const y=ay-(
+    LL*u*Math.sin(am)*sinc+
+    lat*side*Math.cos(al)
+   );
+
+   const w=clamp(
+    wilt*(.9+.5*u+.3*p.n)-.1
+   );
+
+   dot(x,y,mix(p.c,p.w,w),p.r);
+  }
+ }
+
+ /* FLOWER */
+
+ if(stem>.01 && size>.05){
+
+  const phi=wilt*2.75+
+   .035*Math.sin(t*.9+1)*(1-wilt);
+
+  const tau=.20+.36*bloom-.40*wilt;
+
+  const cp=Math.cos(phi);
+  const sp=Math.sin(phi);
+
+  const ct=Math.cos(tau);
+  const st=Math.sin(tau);
+
+  const Ls=SIZE*.235*size;
+
+  const project=(xl,yl,zl)=>{
+
+   const yp=yl*ct-zl*st;
+
+   const zp=yl*st+zl*ct;
+
+   return [
+    hx+xl*cp+yp*sp,
+    hy+xl*sp-yp*cp,
+    zp
+   ];
+  };
+
+  const visible=Math.floor(
+   petals.length*clamp(size*size*1.15)
+  );
+
+  /* PETALS */
+
+  for(let i=0;i<visible;i++){
+
+   const p=petals[i];
+
+   const u=p.u;
+   const v=p.v;
+
+   const ac=[.60,.48,.36,.22][p.layer];
+
+   const ao=[1,.68,.46,.32][p.layer];
+
+   const kc=[-1.2,-1.05,-.85,-.5][p.layer];
+
+   const ko=[.45,.15,-.05,-.1][p.layer];
+
+   const wc=[.20,.19,.17,.14][p.layer];
+
+   const wo=[.34,.31,.27,.22][p.layer];
+
+   const A=ac+(ao-ac)*bloom;
+
+   const K=kc+(ko-kc)*bloom;
+
+   const angle=A+K*u*.5;
+
+   const sinc=Math.abs(K*u*.5)<.001
+    ?1
+    :Math.sin(K*u*.5)/(K*u*.5);
+
+   const rr=Ls*u*Math.sin(angle)*sinc+.025*Ls;
+
+   const hh=Ls*u*Math.cos(angle)*sinc;
+
+   const lat=v*(wc+(wo-wc)*bloom)*Ls*
+    Math.sin(Math.PI*Math.pow(u,.75))**.85;
+
+   const localX=Math.cos(p.angle)*rr-
+    Math.sin(p.angle)*lat;
+
+   const localZ=Math.sin(p.angle)*rr+
+    Math.cos(p.angle)*lat;
+
+   const [x,y,z]=project(localX,hh,localZ);
+
+   const w=clamp(
+    wilt*(1+.7*u+.4*p.n)-.2
+   );
+
+   dot(x,y,mix(p.c,p.w,w),p.r);
+  }
+
+  /* STAMENS */
+
+  const stamenStrength=smooth((bloom-.30)/.55);
+
+  if(stamenStrength>.02){
+
+   for(const p of stamens){
+
+    const ell=Ls*stamenStrength*p.ell;
+
+    const beta=p.beta*(.6+.4*bloom)+wilt*.3;
+
+    const rr=ell*p.t*Math.sin(beta)+.02*Ls;
+
+    const yy=.05*Ls+ell*p.t*Math.cos(beta);
+
+    const [x,y]=project(
+     Math.cos(p.a)*rr,
+     yy,
+     Math.sin(p.a)*rr
+    );
+
+    dot(x,y,mix(p.c,p.w,wilt),p.r);
+   }
+  }
+
+  /* GLOW */
+
+  if(glow>.02){
+
+   const ccx=hx+Math.sin(phi)*.5*Ls;
+
+   const ccy=hy-Math.cos(phi)*.5*Ls;
+
+   const Rs=Ls*1.25;
+
+   for(let i=0;i<1800*glow;i++){
+
+    const a=rand(0,Math.PI*2);
+
+    const rr=Math.abs(rand(-.55,.55))*Ls*1.1;
+
+    const b=Math.pow(1-rr/(Ls*1.1),1.5)*.55*glow;
+
+    dot(
+     ccx+Math.cos(a)*rr,
+     ccy+Math.sin(a)*rr,
+     [150*b,70*b,240*b],
+     1
+    );
+   }
+
+   for(let ring=0;ring<7;ring++){
+
+    const count=ring===0?700:170;
+
+    const radius=ring===0?1:.5;
+
+    const phase=2*Math.PI*ring/6+t*.15;
+
+    for(let i=0;i<count*glow;i++){
+
+     const a=rand(0,Math.PI*2)+t*.05;
+
+     const pulse=.4+.6*glow;
+
+     dot(
+      ccx+Rs*(
+       ring===0
+        ?Math.cos(a)
+        :.5*Math.cos(phase)+radius*Math.cos(a)
+      ),
+
+      ccy+Rs*(
+       ring===0
+        ?Math.sin(a)
+        :.5*Math.sin(phase)+radius*Math.sin(a)
+      ),
+
+      [210*pulse,145*pulse,255*pulse],
+      1
+     );
+    }
+   }
+
+   for(let i=0;i<6;i++){
+
+    const a=2*Math.PI*i/6+t*.15;
+
+    dot(
+     ccx+Rs*Math.cos(a),
+     ccy+Rs*Math.sin(a),
+     [255*glow,215*glow,255*glow],
+     3
+    );
+   }
+
+   for(const p of sparks){
+
+    const life=(t*.10*p.sp+p.ph)%1;
+
+    const rr=(.25+1.15*p.rho)*Ls*(.6+.6*life);
+
+    const b=Math.pow(
+     Math.max(0,Math.sin(Math.PI*life)),.8
+    )*glow;
+
+    dot(
+     ccx+Math.cos(p.a)*rr,
+     ccy+Math.sin(p.a)*rr-life*.25*Ls,
+     p.c.map(v=>v*b),
+     pick([1,1,2])
+    );
+   }
+  }
+
+  /* WILT PARTICLES */
+
+  if(wilt>.02){
+
+   for(let i=0;i<260;i++){
+
+    const f=clamp((wilt*1.05-rng()*.7)/.35);
+
+    if(f<=0) continue;
+
+    const sx=hx+rand(-1,1)*.18*Ls;
+
+    const sy=hy+rand(0,.5)*Ls;
+
+    const x=sx+
+     (cx+rand(-.12*SIZE,.12*SIZE)-sx)*f;
+
+    const y=sy+(SIZE*.8-sy)*f*f;
+
+    dot(
+     x,y,
+     palette([
+      [150,86,128],
+      [116,64,108],
+      [88,52,88]
+     ]),
+     pick([1,1.5,2])
+    );
+   }
+  }
+ }
+
+ /* SOIL CRACKS */
+
+ for(const p of soilCracks){
+
+  const e=clamp((t-p.delay)/3);
+
+  const y=SIZE*.8-p.amp*Math.sin(Math.PI*e);
+
+  dot(p.x,y,p.c,p.r);
+ }
+}
+
+/* ANIMATION CONTROL */
+
+let clock=0;
+let last=0;
+let started=false;
+let animationEnded=false;
+
+function frame(now){
+
+ if(!started || animationEnded) return;
+
+ clock+=(now-last)/1000;
+
+ last=now;
+
+ render(Math.min(clock,END));
+
+ if(clock<END){
+
+  requestAnimationFrame(frame);
+
+ } else {
+
+  clock=END;
+
+  render(END);
+
+  animationEnded=true;
+ }
+}
+
+/* ENTRY AND MUSIC */
+
+const enterBtn=document.getElementById("enterBtn");
+
+const entryScreen=document.getElementById("entry-screen");
+
+const music=document.getElementById("backgroundMusic");
+
+enterBtn.addEventListener("click",()=>{
+
+ if(started) return;
+
+ started=true;
+
+ enterBtn.disabled=true;
+
+ music.volume=0.7;
+
+ // Start music from the user's click.
+ const musicPromise=music.play();
+
+ if(musicPromise && typeof musicPromise.catch==="function"){
+  musicPromise.catch(error=>{
+   console.log("Music playback error:",error);
+  });
+ }
+
+ // Hide entry screen.
+ entryScreen.classList.add("hide");
+
+ // Start the original flower animation.
+ clock=0;
+
+ last=performance.now();
+
+ requestAnimationFrame(frame);
+
+});
+
+/* CANVAS RESOLUTION */
+
+const dpr=Math.max(1,window.devicePixelRatio||1);
+
+canvas.width=SIZE*dpr;
+
+canvas.height=SIZE*dpr;
+
+ctx.setTransform(dpr,0,0,dpr,0,0);
+
+})();
+</script>
+
+</body>
+</html>
