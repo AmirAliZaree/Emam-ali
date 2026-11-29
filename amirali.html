@@ -63,46 +63,99 @@ html, body {
   pointer-events: none;
 }
 
+
 #enter {
   position: relative;
   z-index: 2;
-  width: 190px;
-  height: 65px;
-  border-radius: 18px;
 
-  border: 1px solid rgba(80,180,255,.55);
+  width: 200px;
+  height: 72px;
 
-  color: #e8f6ff;
-  font-size: 23px;
+  border-radius: 22px;
+  border: 1px solid rgba(120,210,255,.55);
+
+  color: #eaf8ff;
   font-family: Tahoma, sans-serif;
-  letter-spacing: 2px;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 3px;
 
   cursor: pointer;
+  overflow: hidden;
 
-  background: linear-gradient(
-    135deg,
-    rgba(20,80,140,.35),
-    rgba(5,15,35,.75)
-  );
+  background:
+    linear-gradient(
+      135deg,
+      rgba(100,190,255,.20),
+      rgba(10,45,85,.22),
+      rgba(0,10,30,.65)
+    );
 
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(25px) saturate(180%);
+  -webkit-backdrop-filter: blur(25px) saturate(180%);
 
   box-shadow:
-    0 0 15px rgba(0,130,255,.25),
-    inset 0 0 18px rgba(60,160,255,.12);
+    inset 0 1px 2px rgba(255,255,255,.35),
+    inset 0 -8px 20px rgba(0,100,255,.12),
+    0 8px 35px rgba(0,110,255,.18),
+    0 0 25px rgba(0,160,255,.22);
 
-  transition: .4s ease;
+  text-shadow: 0 0 12px #63caff;
+
+  transition: all .45s ease;
+}
+
+/* Glass reflection */
+#enter::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 12%;
+  width: 76%;
+  height: 40%;
+  border-radius: 30px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,.22),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* Neon light */
+#enter::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 22px;
+
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(120,220,255,.3) 50%,
+    transparent 80%
+  );
+
+  transform: translateX(-120%);
+  transition: transform .8s ease;
+  pointer-events: none;
 }
 
 #enter:hover {
-  transform: scale(1.07);
-  border-color: #51c8ff;
+  transform: translateY(-4px) scale(1.05);
+
+  border-color: #8de5ff;
 
   box-shadow:
-    0 0 20px #087bff,
-    0 0 50px rgba(0,130,255,.4),
-    inset 0 0 20px rgba(60,160,255,.3);
+    inset 0 1px 3px rgba(255,255,255,.5),
+    0 0 25px rgba(0,170,255,.5),
+    0 0 65px rgba(0,100,255,.3);
+}
+
+#enter:hover::after {
+  transform: translateX(120%);
 }
 
 #enter:active {
